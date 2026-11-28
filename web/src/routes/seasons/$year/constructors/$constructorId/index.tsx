@@ -5,7 +5,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import type { ConstructorSeasonResult } from '#/lib/api/constructors';
 
 import { CareerHero } from '#/components/career-hero';
-import { GridHeader, MiniStat, PointsProgressionCard, SectionCard } from '#/components/f1-ui';
+import { GridHeader, MiniStat, SectionCard } from '#/components/f1-ui';
 import { constructorSeasonQuery } from '#/data/queries';
 import { formatPosition, isNumericPosition } from '#/lib/format';
 import { parseYear } from '#/lib/route-params';
@@ -102,8 +102,6 @@ const ConstructorSeason = () => {
                     </Link>
                 ))}
             </SectionCard>
-
-            <PointsProgressionCard color={team.color} name={team.name} progression={team.progression} />
 
             <SectionCard isPadded={false} title="Race-by-Race Results">
                 <GridHeader columns={roundColumns}>

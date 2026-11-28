@@ -1,31 +1,17 @@
+import { LineChart } from '@mantine/charts';
 import { Box, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 import type { DriverSeasonRace } from '#/lib/api/drivers';
 
-import { GridHeader, MiniStat, PointsProgressionCard, SectionCard } from '#/components/f1-ui';
+import { GridHeader, MiniStat, SectionCard } from '#/components/f1-ui';
 import { driverSeasonQuery } from '#/data/queries';
 import { formatPosition, isNumericPosition } from '#/lib/format';
 import { parseYear } from '#/lib/route-params';
 
 const COLUMNS = '44px 1fr 70px 70px 70px 60px';
 const SPRINT_COLUMNS = `${COLUMNS} 80px`;
-const LOWEST_CHARTED_POSITION = 20;
-const MIN_BAR_HEIGHT = 4;
-const MAX_BAR_HEIGHT = 90;
-
-function finishColor(position: number, teamColor: string): string {
-    if (position <= 3) {
-        return 'var(--gold-500)';
-    }
-
-    if (position <= 10) {
-        return teamColor;
-    }
-
-    return 'var(--neutral-300)';
-}
 
 function raceStatus(race: DriverSeasonRace): [label: string, color: string] {
     if (race.statusCategory !== 'finished' || race.position === null) {
@@ -56,6 +42,12 @@ const DriverSeason = () => {
     const hasSprints = driver.races.some(race => race.sprint !== null);
     const columns = hasSprints ? SPRINT_COLUMNS : COLUMNS;
     const carNumber = driver.carNumber === null ? '–' : `#${driver.carNumber}`;
+    const lowestPosition = Math.max(...driver.races.flatMap(race => [race.position ?? 1, race.grid ?? 1]));
+    const positionTicks = [1];
+
+    for (let tick = 5; tick <= lowestPosition; tick += 5) {
+        positionTicks.push(tick);
+    }
 
     return (
         <Stack gap={16}>
@@ -123,45 +115,30 @@ const DriverSeason = () => {
                 <MiniStat label="CAR NO." value={carNumber} />
             </SimpleGrid>
 
-            <SimpleGrid cols={2} spacing={16}>
-                <PointsProgressionCard color={color} name={driver.code} progression={driver.progression} />
-                <SectionCard title="Finishing Positions">
-                    <Group align="flex-end" gap={6} h={180} wrap="nowrap">
-                        {driver.races.map(race => (
-                            <Link
-                                className="f1-plain-link"
-                                key={race.round}
-                                params={{
-                                    driverId,
-                                    round: String(race.round),
-                                    year,
-                                }}
-                                style={{ flex: 1, height: '100%' }}
-                                to="/seasons/$year/drivers/$driverId/races/$round"
-                            >
-                                <Stack
-                                    align="center"
-                                    gap={0}
-                                    h="100%"
-                                    justify="flex-end"
-                                >
-                                    <Text c="var(--neutral-700)" className="f1-num" fw={700} fz={10} inherit mb={3} span>{race.positionLabel}</Text>
-                                    {race.position !== null && (
-                                        <Box
-                                            bg={finishColor(race.position, color)}
-                                            h={`${Math.max(MIN_BAR_HEIGHT, (1 - (race.position - 1) / (LOWEST_CHARTED_POSITION - 1)) * MAX_BAR_HEIGHT)}%`}
-                                            maw={26}
-                                            style={{ borderRadius: '4px 4px 0 0' }}
-                                            w="100%"
-                                        />
-                                    )}
-                                    <Text c="dimmed" fz={9.5} inherit mt={4} span>{`R${race.round}`}</Text>
-                                </Stack>
-                            </Link>
-                        ))}
-                    </Group>
-                </SectionCard>
-            </SimpleGrid>
+            <SectionCard title="Grid vs Finish">
+                <LineChart
+                    connectNulls={false}
+                    data={driver.races.map(race => ({
+                        Finish: race.position,
+                        Grid: race.grid,
+                        round: `R${race.round}`,
+                    }))}
+                    dataKey="round"
+                    h={240}
+                    series={[
+                        { color, name: 'Finish' },
+                        { color: 'var(--neutral-400)', name: 'Grid', strokeDasharray: '4 4' },
+                    ]}
+                    valueFormatter={value => `P${value}`}
+                    withLegend
+                    xAxisProps={{ interval: 0 }}
+                    yAxisProps={{
+                        domain: [1, lowestPosition],
+                        reversed: true,
+                        ticks: positionTicks,
+                    }}
+                />
+            </SectionCard>
 
             <SectionCard isPadded={false} title="Race-by-Race Results">
                 <GridHeader columns={columns}>

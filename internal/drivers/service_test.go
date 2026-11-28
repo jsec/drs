@@ -36,10 +36,6 @@ func (s stubQuerier) ListDriverSeasonRaces(context.Context, int32, string) ([]da
 	return s.races, nil
 }
 
-func (stubQuerier) ListSeasonDriverProgression(context.Context, int32, []string) ([]database.ListSeasonDriverProgressionRow, error) {
-	return []database.ListSeasonDriverProgressionRow{{RaceRound: 1, Points: 25}}, nil
-}
-
 func TestService_GetSeason_SprintOnlyWhenPresent(t *testing.T) {
 	t.Parallel()
 
@@ -55,7 +51,6 @@ func TestService_GetSeason_SprintOnlyWhenPresent(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Equal(t, "1", got.Position)
-	assert.Len(t, got.Progression, 1)
 	require.Len(t, got.Races, 2)
 	assert.Nil(t, got.Races[0].Sprint)
 	require.NotNil(t, got.Races[1].Sprint)

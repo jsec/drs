@@ -60,22 +60,9 @@ func GetSeason(ctx context.Context, queries database.Querier, driverID string, s
 		return DriverSeason{}, fmt.Errorf("getting driver season: %w", err)
 	}
 
-	progressionRows, err := queries.ListSeasonDriverProgression(ctx, season, []string{driverID})
-	if err != nil {
-		return DriverSeason{}, fmt.Errorf("listing driver season progression: %w", err)
-	}
-
 	raceRows, err := queries.ListDriverSeasonRaces(ctx, season, driverID)
 	if err != nil {
 		return DriverSeason{}, fmt.Errorf("listing driver season races: %w", err)
-	}
-
-	progression := make([]progressionPoint, 0, len(progressionRows))
-	for _, row := range progressionRows {
-		progression = append(progression, progressionPoint{
-			Round:  row.RaceRound,
-			Points: row.Points,
-		})
 	}
 
 	races := make([]seasonRace, 0, len(raceRows))
@@ -109,14 +96,13 @@ func GetSeason(ctx context.Context, queries database.Querier, driverID string, s
 			Name:  summary.ConstructorName,
 			Color: summary.ConstructorColor,
 		},
-		CarNumber:   summary.CarNumber,
-		Points:      summary.Points,
-		Position:    summary.Position.String,
-		Wins:        summary.Wins,
-		Podiums:     summary.Podiums,
-		Poles:       summary.Poles,
-		Progression: progression,
-		Races:       races,
+		CarNumber: summary.CarNumber,
+		Points:    summary.Points,
+		Position:  summary.Position.String,
+		Wins:      summary.Wins,
+		Podiums:   summary.Podiums,
+		Poles:     summary.Poles,
+		Races:     races,
 	}, nil
 }
 

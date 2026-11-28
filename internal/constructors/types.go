@@ -62,11 +62,6 @@ type SeasonDriverSummary struct {
 	Points  float64 `json:"points"`
 }
 
-type ProgressionPoint struct {
-	Round  int32   `json:"round"`
-	Points float64 `json:"points"`
-}
-
 type SprintResult struct {
 	PositionLabel string  `json:"positionLabel"`
 	Points        float64 `json:"points"`
@@ -98,6 +93,5 @@ type SeasonDetail struct {
 	DNFs        int32                 `json:"dnfs"`
 	Entries     []SeasonEntry         `json:"entries"`
 	Drivers     []SeasonDriverSummary `json:"drivers"`
-	Progression []ProgressionPoint    `json:"progression"`
 	Results     []SeasonResult        `json:"results"`
 }

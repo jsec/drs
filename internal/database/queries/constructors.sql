@@ -83,16 +83,6 @@ WHERE season = sqlc.arg(season)
     AND constructor_id = sqlc.arg(constructor_id)
 ORDER BY final_order NULLS LAST, engine_manufacturer_name;
 
--- name: ListConstructorSeasonProgression :many
-SELECT
-    race_round,
-    sum(points)::NUMERIC AS points
-FROM effone.constructor_standings_snapshots
-WHERE season = sqlc.arg(season)
-    AND constructor_id = sqlc.arg(constructor_id)
-GROUP BY race_round
-ORDER BY race_round;
-
 -- name: ListConstructorSeasonDriverSummaries :many
 SELECT
     driver_id,

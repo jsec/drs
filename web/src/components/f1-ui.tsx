@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { LineChart } from '@mantine/charts';
 import { Avatar, Button, Card, Group, Text } from '@mantine/core';
 import { TrophyIcon } from '@phosphor-icons/react';
 
@@ -128,38 +127,6 @@ export const SectionCard = ({
                 {children}
             </div>
         </Card>
-    );
-};
-
-export const PointsProgressionCard = ({
-    color,
-    name,
-    progression,
-}: {
-    color: string;
-    name: string;
-    progression: { points: number; round: number }[];
-}) => {
-    const chartRows = [
-        { [name]: 0, x: 'R0' },
-        ...progression.map(point => ({ [name]: point.points, x: `R${point.round}` })),
-    ];
-
-    return (
-        <SectionCard title="Points Progression">
-            {progression.length > 0
-                ? (
-                        <LineChart
-                            data={chartRows}
-                            dataKey="x"
-                            h={200}
-                            series={[{ color, name }]}
-                            xAxisProps={{ interval: 1 }}
-                            yAxisProps={{ domain: [0, 'auto'], tickCount: 5 }}
-                        />
-                    )
-                : <Text c="dimmed" fz={13}>No championship standings this season.</Text>}
-        </SectionCard>
     );
 };
 

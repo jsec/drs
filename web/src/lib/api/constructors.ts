@@ -76,11 +76,6 @@ const SeasonEntrySchema = z.object({
     position: z.string(),
 });
 
-export const ProgressionPointSchema = z.object({
-    points: z.number(),
-    round: z.number(),
-});
-
 const ConstructorSeasonResultSchema = z.object({
     driverCode: z.string(),
     driverId: z.string(),
@@ -106,7 +101,6 @@ export const ConstructorSeasonDetailSchema = z.object({
     points: z.number().nullable(),
     poles: z.number(),
     position: z.string(),
-    progression: z.array(ProgressionPointSchema),
     results: z.array(ConstructorSeasonResultSchema),
     wins: z.number(),
 });

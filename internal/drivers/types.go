@@ -50,25 +50,19 @@ type seasonRace struct {
 	Sprint         *sprintResult `json:"sprint"`
 }
 
-type progressionPoint struct {
-	Round  int32   `json:"round"`
-	Points float64 `json:"points"`
-}
-
 type DriverSeason struct {
-	Code        string             `json:"code"`
-	Name        string             `json:"name"`
-	Country     string             `json:"country"`
-	CountryCode string             `json:"countryCode"`
-	Constructor constructor        `json:"constructor"`
-	CarNumber   pgtype.Int4        `json:"carNumber"`
-	Points      float64            `json:"points"`
-	Position    string             `json:"position"`
-	Wins        int32              `json:"wins"`
-	Podiums     int32              `json:"podiums"`
-	Poles       int32              `json:"poles"`
-	Progression []progressionPoint `json:"progression"`
-	Races       []seasonRace       `json:"races"`
+	Code        string       `json:"code"`
+	Name        string       `json:"name"`
+	Country     string       `json:"country"`
+	CountryCode string       `json:"countryCode"`
+	Constructor constructor  `json:"constructor"`
+	CarNumber   pgtype.Int4  `json:"carNumber"`
+	Points      float64      `json:"points"`
+	Position    string       `json:"position"`
+	Wins        int32        `json:"wins"`
+	Podiums     int32        `json:"podiums"`
+	Poles       int32        `json:"poles"`
+	Races       []seasonRace `json:"races"`
 }
 
 type pitStop struct {

@@ -22,7 +22,6 @@ type Querier interface {
 	ListConstructorSeasonDriverSummaries(ctx context.Context, season int32, constructorID string) ([]ListConstructorSeasonDriverSummariesRow, error)
 	ListConstructorSeasonDrivers(ctx context.Context, constructorID string) ([]ListConstructorSeasonDriversRow, error)
 	ListConstructorSeasonEntries(ctx context.Context, season int32, constructorID string) ([]ListConstructorSeasonEntriesRow, error)
-	ListConstructorSeasonProgression(ctx context.Context, season int32, constructorID string) ([]ListConstructorSeasonProgressionRow, error)
 	ListConstructorSeasonResults(ctx context.Context, season int32, constructorID string) ([]ListConstructorSeasonResultsRow, error)
 	ListConstructorSeasons(ctx context.Context, constructorID string) ([]ListConstructorSeasonsRow, error)
 	ListConstructors(ctx context.Context) ([]ListConstructorsRow, error)

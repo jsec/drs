@@ -42,10 +42,6 @@ func (s stubQuerier) ListConstructorSeasonEntries(context.Context, int32, string
 	return s.entries, nil
 }
 
-func (s stubQuerier) ListConstructorSeasonProgression(context.Context, int32, string) ([]database.ListConstructorSeasonProgressionRow, error) {
-	return nil, nil
-}
-
 func (s stubQuerier) ListConstructorSeasonDriverSummaries(context.Context, int32, string) ([]database.ListConstructorSeasonDriverSummariesRow, error) {
 	return nil, nil
 }
@@ -135,7 +131,6 @@ func TestService_GetSeason_SprintOnlyWhenPresent(t *testing.T) {
 	assert.Nil(t, got.Results[0].Sprint)
 	assert.Equal(t, &constructors.SprintResult{PositionLabel: "1", Points: 8}, got.Results[1].Sprint)
 	assert.NotNil(t, got.Drivers)
-	assert.NotNil(t, got.Progression)
 }
 
 func TestService_GetSummary_DriversAttachToSeasonAndEngine(t *testing.T) {

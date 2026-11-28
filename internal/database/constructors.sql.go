@@ -269,42 +269,6 @@ func (q *Queries) ListConstructorSeasonEntries(ctx context.Context, season int32
 	return items, nil
 }
 
-const listConstructorSeasonProgression = `-- name: ListConstructorSeasonProgression :many
-SELECT
-    race_round,
-    sum(points)::NUMERIC AS points
-FROM effone.constructor_standings_snapshots
-WHERE season = $1
-    AND constructor_id = $2
-GROUP BY race_round
-ORDER BY race_round
-`
-
-type ListConstructorSeasonProgressionRow struct {
-	RaceRound int32   `json:"raceRound"`
-	Points    float64 `json:"points"`
-}
-
-func (q *Queries) ListConstructorSeasonProgression(ctx context.Context, season int32, constructorID string) ([]ListConstructorSeasonProgressionRow, error) {
-	rows, err := q.db.Query(ctx, listConstructorSeasonProgression, season, constructorID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	items := []ListConstructorSeasonProgressionRow{}
-	for rows.Next() {
-		var i ListConstructorSeasonProgressionRow
-		if err := rows.Scan(&i.RaceRound, &i.Points); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
 const listConstructorSeasonResults = `-- name: ListConstructorSeasonResults :many
 SELECT
     rr.race_round,

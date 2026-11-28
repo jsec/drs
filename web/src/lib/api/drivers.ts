@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { ProgressionPointSchema, SprintResultSchema } from './constructors';
+import { SprintResultSchema } from './constructors';
 
 const TeamSchema = z.object({
     color: z.string(),
@@ -61,7 +61,6 @@ export const DriverSeasonSchema = z.object({
     points: z.number(),
     poles: z.number(),
     position: z.string(),
-    progression: z.array(ProgressionPointSchema),
     races: z.array(DriverSeasonRaceSchema),
     wins: z.number(),
 });
