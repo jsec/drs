@@ -1,5 +1,5 @@
 import { LineChart } from '@mantine/charts';
-import { Box, Group, Progress, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Anchor, Box, Group, Progress, SimpleGrid, Stack, Text } from '@mantine/core';
 import {
     CalendarDotsIcon,
     CrownIcon,
@@ -13,7 +13,6 @@ import type { SeasonCalendarEntry } from '#/lib/api/seasons';
 
 import { GridHeader, SectionCard, StatCard, TeamBar } from '#/components/f1-ui';
 import { seasonCalendarQuery, seasonOverviewQuery } from '#/data/queries';
-import { parseYear } from '#/lib/route-params';
 
 const DRIVER_COLUMNS = '34px 1fr 64px 56px 70px';
 const TOP_DRIVER_COUNT = 8;
@@ -36,7 +35,7 @@ const RACE_CELL_STYLES = {
 type MiniRaceCellProps = {
     isNext: boolean;
     race: SeasonCalendarEntry;
-    year: string;
+    year: number;
 };
 
 function raceCellStatus(isDone: boolean, isNext: boolean): keyof typeof RACE_CELL_STYLES {
@@ -84,7 +83,7 @@ const MiniRaceCell = ({ isNext, race, year }: MiniRaceCellProps) => {
 
     if (isDone) {
         return (
-            <Link params={{ round: String(race.round), year }} style={{ textDecoration: 'none' }} to="/seasons/$year/races/$round">
+            <Link params={{ round: race.round, year }} style={{ textDecoration: 'none' }} to="/seasons/$year/races/$round">
                 {cell}
             </Link>
         );
@@ -93,17 +92,10 @@ const MiniRaceCell = ({ isNext, race, year }: MiniRaceCellProps) => {
     return cell;
 };
 
-const ACTION_LINK: React.CSSProperties = {
-    color: 'var(--mantine-primary-color-filled)',
-    fontSize: 12,
-    fontWeight: 600,
-    textDecoration: 'none',
-};
-
 const SeasonOverview = () => {
     const { year } = Route.useParams();
-    const { data: overview } = useSuspenseQuery(seasonOverviewQuery(Number(year)));
-    const { data: calendar } = useSuspenseQuery(seasonCalendarQuery(Number(year)));
+    const { data: overview } = useSuspenseQuery(seasonOverviewQuery(year));
+    const { data: calendar } = useSuspenseQuery(seasonCalendarQuery(year));
 
     const nextRace = calendar.races.find(race => !race.completed);
 
@@ -198,9 +190,9 @@ const SeasonOverview = () => {
             >
                 <SectionCard
                     action={(
-                        <Link params={{ year }} style={ACTION_LINK} to="/seasons/$year/standings">
+                        <Anchor fw={600} fz={12} renderRoot={props => <Link params={{ year }} to="/seasons/$year/standings" {...props} />} underline="never">
                             View full table →
-                        </Link>
+                        </Anchor>
                     )}
                     isPadded={false}
                     title="Drivers' Championship"
@@ -239,9 +231,9 @@ const SeasonOverview = () => {
 
                 <SectionCard
                     action={(
-                        <Link style={ACTION_LINK} to="/constructors">
+                        <Anchor component={Link} fw={600} fz={12} to="/constructors" underline="never">
                             Compare →
-                        </Link>
+                        </Anchor>
                     )}
                     isPadded={false}
                     title="Constructors"
@@ -300,7 +292,7 @@ const SeasonOverview = () => {
 export const Route = createFileRoute('/seasons/$year/')({
     component: SeasonOverview,
     loader: async ({ context, params }) => {
-        const year = parseYear(params.year);
+        const { year } = params;
         await Promise.all([
             context.queryClient.ensureQueryData(seasonOverviewQuery(year)),
             context.queryClient.ensureQueryData(seasonCalendarQuery(year)),

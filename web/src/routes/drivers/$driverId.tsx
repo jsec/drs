@@ -67,7 +67,7 @@ const DriverCareer = () => {
                             columns={SEASON_COLUMNS}
                             isChampion={isChampion}
                             key={`${season.season}-${season.constructor.name}`}
-                            params={{ year: String(Math.min(season.season, CURRENT_YEAR)) }}
+                            params={{ year: Math.min(season.season, CURRENT_YEAR) }}
                             season={season.season}
                             to="/seasons/$year"
                         >

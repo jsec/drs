@@ -10,7 +10,6 @@ const config = defineConfig({
         viteReact(),
     ],
     resolve: {
-        dedupe: ['react', 'react-dom'],
         tsconfigPaths: true,
     },
     server: {

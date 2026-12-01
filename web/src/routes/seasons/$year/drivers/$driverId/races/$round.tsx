@@ -1,7 +1,7 @@
 import type { ChartReferenceLineProps, LineChartSeries } from '@mantine/charts';
 
 import { LineChart } from '@mantine/charts';
-import { Badge, Box, Group, SegmentedControl, Select, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Anchor, Badge, Box, Group, SegmentedControl, Select, SimpleGrid, Stack, Text } from '@mantine/core';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { compact, keyBy, minBy } from 'es-toolkit';
@@ -15,7 +15,7 @@ import { driverRaceQuery, raceDetailQuery, raceLapsQuery } from '#/data/queries'
 import { SessionSchema } from '#/lib/api/races';
 import { formatGrid, formatLapTime, formatPosition, MS_PER_SECOND } from '#/lib/format';
 import { lapLabel, paceChart, positionChart } from '#/lib/race-charts';
-import { parseRound, parseYear } from '#/lib/route-params';
+import { parseRound } from '#/lib/route-params';
 
 const LAP_COLUMNS = '70px 1fr 60px';
 const RIVAL_LAP_COLUMNS = `${LAP_COLUMNS} 90px`;
@@ -83,7 +83,7 @@ function pitLines(race: DriverRace, color: string, isDashed: boolean): ChartRefe
     }));
 }
 
-const Hero = ({ race, round, year }: { race: DriverRace; round: string; year: string }) => {
+const Hero = ({ race, round, year }: { race: DriverRace; round: number; year: number }) => {
     const carNumber = race.carNumber === null ? '' : ` · #${race.carNumber}`;
     const details = [race.raceName];
     if (race.qualifyingPositionLabel) {
@@ -140,17 +140,16 @@ const Hero = ({ race, round, year }: { race: DriverRace; round: string; year: st
                     </Group>
                 )}
             </Box>
-            <Link
-                params={{ round, year }}
-                style={{
-                    color: '#fff',
-                    fontWeight: 700,
-                    whiteSpace: 'nowrap',
-                }}
-                to="/seasons/$year/races/$round"
+            <Anchor
+                c="#fff"
+                fw={700}
+                inherit
+                renderRoot={props => <Link params={{ round, year }} to="/seasons/$year/races/$round" {...props} />}
+                textWrap="nowrap"
+                underline="always"
             >
                 Full race →
-            </Link>
+            </Anchor>
         </Group>
     );
 };
@@ -253,18 +252,18 @@ const DriverRacePage = () => {
 
     const { data: race } = useSuspenseQuery(driverRaceQuery({
         driverId,
-        round: Number(round),
+        round: round,
         session,
-        year: Number(year),
+        year: year,
     }));
-    const { data: raceDetail } = useSuspenseQuery(raceDetailQuery(Number(year), Number(round)));
-    const { data: raceLaps } = useSuspenseQuery(raceLapsQuery(Number(year), Number(round), session));
+    const { data: raceDetail } = useSuspenseQuery(raceDetailQuery(year, round));
+    const { data: raceLaps } = useSuspenseQuery(raceLapsQuery(year, round, session));
     const { data: rivalRace } = useQuery({
         ...driverRaceQuery({
             driverId: vs ?? '',
-            round: Number(round),
+            round: round,
             session,
-            year: Number(year),
+            year: year,
         }),
         enabled: vs !== undefined,
     });
@@ -393,13 +392,16 @@ const DriverRacePage = () => {
 
 export const Route = createFileRoute('/seasons/$year/drivers/$driverId/races/$round')({
     component: DriverRacePage,
+    params: {
+        parse: ({ driverId, round }) => ({ driverId, round: parseRound(round) }),
+        stringify: ({ driverId, round }) => ({ driverId, round: String(round) }),
+    },
     validateSearch: SearchSchema,
     // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (validateSearch, loaderDeps, loader)
     loaderDeps: ({ search }): { session: Session } => ({ session: search.session ?? 'race' }),
     // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (validateSearch, loaderDeps, loader)
     loader: async ({ context, deps, params }) => {
-        const year = parseYear(params.year);
-        const round = parseRound(params.round);
+        const { round, year } = params;
 
         void context.queryClient.prefetchQuery(raceLapsQuery(year, round, deps.session));
         void context.queryClient.prefetchQuery(raceDetailQuery(year, round));
@@ -414,8 +416,8 @@ export const Route = createFileRoute('/seasons/$year/drivers/$driverId/races/$ro
 
         return {
             crumbs: [
-                { label: params.year, params: { year: params.year }, to: '/seasons/$year' },
-                { label: race.name, params: { driverId: params.driverId, year: params.year }, to: '/seasons/$year/drivers/$driverId' },
+                { label: String(year), params: { year }, to: '/seasons/$year' },
+                { label: race.name, params: { driverId: params.driverId, year }, to: '/seasons/$year/drivers/$driverId' },
                 { label: sessionLabel },
             ],
         };

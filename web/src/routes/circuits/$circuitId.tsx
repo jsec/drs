@@ -1,4 +1,4 @@
-import { Box, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Anchor, Box, SimpleGrid, Stack, Text } from '@mantine/core';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
@@ -82,8 +82,8 @@ const CircuitDetail = () => {
                             className="f1-row f1-grid-row"
                             key={race.raceId}
                             params={{
-                                round: String(race.round),
-                                year: String(race.season),
+                                round: race.round,
+                                year: race.season,
                             }}
                             style={RACE_ROW_STYLE}
                             to="/seasons/$year/races/$round"
@@ -97,14 +97,16 @@ const CircuitDetail = () => {
             <Box c="dimmed" fz={11.5}>
                 Circuit layouts from
                 {' '}
-                <a
+                <Anchor
+                    c="inherit"
                     href="https://github.com/f1db/f1db"
+                    inherit
                     rel="noreferrer"
-                    style={{ color: 'inherit' }}
                     target="_blank"
+                    underline="always"
                 >
                     f1db
-                </a>
+                </Anchor>
                 , licensed under CC BY 4.0.
             </Box>
         </Stack>

@@ -1,4 +1,4 @@
-import { Card, TextInput } from '@mantine/core';
+import { Card, SegmentedControl, TextInput } from '@mantine/core';
 import { MagnifyingGlassIcon } from '@phosphor-icons/react';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
@@ -7,7 +7,6 @@ import { z } from 'zod';
 import type { DriverShortSummary } from '#/lib/api/drivers';
 
 import { DataTable, SortSearchSchema, useDataTable, useUrlSorting } from '#/components/data-table';
-import { Pill } from '#/components/f1-ui';
 import { DriverShortSummaryListSchema } from '#/lib/api/drivers';
 import { api } from '#/lib/query/api';
 
@@ -17,10 +16,10 @@ const CategorySchema = z.enum(['active', 'all', 'champions']);
 
 type Category = z.infer<typeof CategorySchema>;
 
-const CATEGORIES: { key: Category; label: string }[] = [
-    { key: 'all', label: 'All drivers' },
-    { key: 'champions', label: 'World Champions' },
-    { key: 'active', label: 'Active' },
+const CATEGORIES: { label: string; value: Category }[] = [
+    { label: 'All drivers', value: 'all' },
+    { label: 'World Champions', value: 'champions' },
+    { label: 'Active', value: 'active' },
 ];
 
 const listDriversQuery = queryOptions({
@@ -68,17 +67,11 @@ const DriversIndex = () => {
                     w={260}
                 />
 
-                <div className="f1-control-group">
-                    {CATEGORIES.map(option => (
-                        <Pill
-                            isActive={category === option.key}
-                            key={option.key}
-                            onClick={() => void navigate({ search: previous => ({ ...previous, category: option.key }) })}
-                        >
-                            {option.label}
-                        </Pill>
-                    ))}
-                </div>
+                <SegmentedControl
+                    data={CATEGORIES}
+                    onChange={value => void navigate({ search: previous => ({ ...previous, category: value }) })}
+                    value={category}
+                />
             </div>
 
             <Card className="f1-table-card">

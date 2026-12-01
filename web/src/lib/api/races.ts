@@ -44,7 +44,6 @@ export const RaceDetailSchema = z.object({
     name: z.string(),
     pole: DriverRefSchema.nullable(),
     qualifying: z.array(QualifyingResultSchema),
-    raceId: z.number().int(),
     results: z.array(RaceResultSchema),
     round: z.number().int(),
     season: z.number().int(),
@@ -71,6 +70,5 @@ export const RaceLapsSchema = z.object({
 
 export type DriverLaps = z.infer<typeof DriverLapsSchema>;
 export type DriverRef = z.infer<typeof DriverRefSchema>;
-export type RaceDetail = z.infer<typeof RaceDetailSchema>;
 export type RaceResult = z.infer<typeof RaceResultSchema>;
 export type Session = z.infer<typeof SessionSchema>;

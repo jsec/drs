@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 
-import { Card } from '@mantine/core';
+import { Box, Card, Group, Progress, SimpleGrid, Text } from '@mantine/core';
 import { CrownIcon, FlagCheckeredIcon, TimerIcon, TrophyIcon, WrenchIcon } from '@phosphor-icons/react';
 import { useSuspenseQuery } from '@tanstack/react-query';
 
 import { CountryFlag } from '#/components/country-flag';
+import { GridHeader, SectionCard, TeamBar } from '#/components/f1-ui';
 import { seasonCalendarQuery, seasonOverviewQuery } from '#/data/queries';
 import { CURRENT_YEAR } from '#/lib/route-params';
 
@@ -23,6 +24,7 @@ type StandingsRow = {
 type Total = { label: string; meta: string; value: number };
 
 const STANDINGS_LIMIT = 10;
+const STANDINGS_COLUMNS = '35px 19px 35px 1fr 74px 55px';
 
 const TOTALS: Total[] = [
     {
@@ -137,7 +139,7 @@ export const Overview = () => {
                 </div>
             </Card>
 
-            <div className="overview-standings">
+            <SimpleGrid cols={2} spacing={16}>
                 <StandingsCard
                     maxPoints={leaderPoints}
                     rows={drivers.map(driver => ({
@@ -165,7 +167,7 @@ export const Overview = () => {
                     subtitle={subtitle}
                     title="Constructors' championship"
                 />
-            </div>
+            </SimpleGrid>
         </div>
     );
 };
@@ -178,30 +180,29 @@ type StandingsCardProps = {
 };
 
 const StandingsCard = ({ maxPoints, rows, subtitle, title }: StandingsCardProps) => (
-    <Card className="overview-card">
-        <div className="overview-standings-head">
-            <div>
-                <div className="overview-standings-title">{title}</div>
-                <div className="overview-standings-sub">{subtitle}</div>
-            </div>
-            <span className="overview-pts-label">PTS</span>
-        </div>
+    <SectionCard isPadded={false} subtitle={subtitle} title={title}>
+        <GridHeader columns={STANDINGS_COLUMNS}>
+            <span>POS</span>
+            <span />
+            <span />
+            <span />
+            <span />
+            <span style={{ textAlign: 'right' }}>PTS</span>
+        </GridHeader>
         {rows.map((row, index) => (
-            <div className="overview-row" key={row.key}>
-                <span className="overview-row-pos" style={{ color: index === 0 ? 'var(--mantine-primary-color-filled)' : 'var(--mantine-color-dimmed)' }}>{row.positionLabel}</span>
-                <span className="overview-row-team" style={{ background: row.color }} />
-                <span className="overview-row-flag">
-                    <CountryFlag aria-hidden code={row.countryCode} />
-                </span>
-                <div className="overview-row-name">
-                    <span className="overview-row-driver">{row.name}</span>
-                    {row.code && <span className="overview-row-code">{row.code}</span>}
-                </div>
-                <div className="overview-bar">
-                    <div style={{ background: row.color, width: `${(row.points / maxPoints) * 100}%` }} />
-                </div>
-                <span className="overview-row-pts">{row.points}</span>
-            </div>
+            <Box className="f1-row f1-grid-row" key={row.key} py={10} style={{ '--cols': STANDINGS_COLUMNS }}>
+                <Text c={index === 0 ? 'var(--mantine-primary-color-filled)' : 'dimmed'} ff="monospace" fw={700} fz={13} span>
+                    {row.positionLabel}
+                </Text>
+                <TeamBar color={row.color} size="sm" />
+                <CountryFlag aria-hidden code={row.countryCode} height={16} style={{ borderRadius: 2 }} width={24} />
+                <Group align="baseline" gap={8} miw={0} pr={11} wrap="nowrap">
+                    <Text fw={600} fz={13.5} span truncate>{row.name}</Text>
+                    {row.code && <Text c="dimmed" ff="monospace" fz={10.5} span>{row.code}</Text>}
+                </Group>
+                <Progress color={row.color} size={6} value={(row.points / maxPoints) * 100} />
+                <Text ff="monospace" fw={700} fz={15} span ta="right">{row.points}</Text>
+            </Box>
         ))}
-    </Card>
+    </SectionCard>
 );

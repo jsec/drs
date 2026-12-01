@@ -1,4 +1,4 @@
-import { Group, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Anchor, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { TrophyIcon } from '@phosphor-icons/react';
 import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
@@ -69,7 +69,7 @@ const ConstructorCareer = () => {
                         columns={SEASON_COLUMNS}
                         isChampion={seasonResult.isChampion}
                         key={`${seasonResult.season}-${seasonResult.engine}`}
-                        params={{ constructorId: team.id, year: String(Math.min(seasonResult.season, CURRENT_YEAR)) }}
+                        params={{ constructorId: team.id, year: Math.min(seasonResult.season, CURRENT_YEAR) }}
                         season={seasonResult.season}
                         to="/seasons/$year/constructors/$constructorId"
                     >
@@ -84,9 +84,9 @@ const ConstructorCareer = () => {
                             {seasonResult.drivers.slice(0, MAX_LISTED_DRIVERS).map((driver, index) => (
                                 <span key={driver.id}>
                                     {index > 0 && ', '}
-                                    <Link params={{ driverId: driver.id }} style={{ color: 'inherit' }} to="/drivers/$driverId">
+                                    <Anchor c="inherit" inherit renderRoot={props => <Link params={{ driverId: driver.id }} to="/drivers/$driverId" {...props} />} underline="always">
                                         {driver.name}
-                                    </Link>
+                                    </Anchor>
                                 </span>
                             ))}
                             {seasonResult.drivers.length > MAX_LISTED_DRIVERS ? <Text c="dimmed" inherit span>{` +${seasonResult.drivers.length - MAX_LISTED_DRIVERS}`}</Text> : null}

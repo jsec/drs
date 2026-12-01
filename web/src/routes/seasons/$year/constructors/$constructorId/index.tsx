@@ -8,7 +8,6 @@ import { CareerHero } from '#/components/career-hero';
 import { GridHeader, MiniStat, SectionCard } from '#/components/f1-ui';
 import { constructorSeasonQuery } from '#/data/queries';
 import { formatPosition, isNumericPosition } from '#/lib/format';
-import { parseYear } from '#/lib/route-params';
 
 import { groupRounds } from './-components/rounds';
 
@@ -40,7 +39,7 @@ function finish(result: ConstructorSeasonResult): [label: string, color: string]
 
 const ConstructorSeason = () => {
     const { constructorId, year } = Route.useParams();
-    const { data: team } = useSuspenseQuery(constructorSeasonQuery(Number(year), constructorId));
+    const { data: team } = useSuspenseQuery(constructorSeasonQuery(year, constructorId));
     const rounds = groupRounds(team.results);
     const hasSprints = team.results.some(result => result.sprint !== null);
     const resultColumns = hasSprints ? SPRINT_RESULT_COLUMNS : RESULT_COLUMNS;
@@ -128,7 +127,7 @@ const ConstructorSeason = () => {
                                         key={result.finishOrder}
                                         params={{
                                             driverId: result.driverId,
-                                            round: String(round.round),
+                                            round: round.round,
                                             year,
                                         }}
                                         style={{ display: 'grid', gridTemplateColumns: resultColumns }}
@@ -156,12 +155,12 @@ const ConstructorSeason = () => {
 export const Route = createFileRoute('/seasons/$year/constructors/$constructorId/')({
     component: ConstructorSeason,
     loader: async ({ context, params }) => {
-        const year = parseYear(params.year);
+        const { year } = params;
         const team = await context.queryClient.ensureQueryData(constructorSeasonQuery(year, params.constructorId));
 
         return {
             crumbs: [
-                { label: params.year, params: { year: params.year }, to: '/seasons/$year' },
+                { label: String(year), params: { year }, to: '/seasons/$year' },
                 { label: team.name },
             ],
         };

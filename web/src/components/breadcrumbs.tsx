@@ -1,4 +1,4 @@
-import { Breadcrumbs as MantineBreadcrumbs } from '@mantine/core';
+import { Anchor, Breadcrumbs as MantineBreadcrumbs } from '@mantine/core';
 import { CaretRightIcon } from '@phosphor-icons/react';
 import { Link, useMatches } from '@tanstack/react-router';
 
@@ -25,18 +25,15 @@ export const Breadcrumbs = () => {
 
                 if (!isLast && crumb.to) {
                     return (
-                        <Link
+                        <Anchor
+                            fw={600}
+                            inherit
                             key={crumb.to}
-                            params={crumb.params}
-                            style={{
-                                color: 'var(--mantine-primary-color-filled)',
-                                fontWeight: 600,
-                                textDecoration: 'none',
-                            }}
-                            to={crumb.to}
+                            renderRoot={props => <Link params={crumb.params} to={crumb.to} {...props} />}
+                            underline="never"
                         >
                             {crumb.label}
-                        </Link>
+                        </Anchor>
                     );
                 }
 

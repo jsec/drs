@@ -1,5 +1,5 @@
 import { LineChart } from '@mantine/charts';
-import { Box, Card, Group, SimpleGrid, Stack, Text } from '@mantine/core';
+import { Box, Card, Center, Group, SimpleGrid, Stack, Text } from '@mantine/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { Suspense } from 'react';
@@ -10,7 +10,7 @@ import { DriverAvatar, GridHeader, SectionCard, TeamBar } from '#/components/f1-
 import { raceDetailQuery, raceLapsQuery } from '#/data/queries';
 import { formatGrid } from '#/lib/format';
 import { paceChart, positionChart } from '#/lib/race-charts';
-import { parseRound, parseYear } from '#/lib/route-params';
+import { parseRound } from '#/lib/route-params';
 
 const CHART_DRIVER_COUNT = 5;
 const POSITION_LAP_STEP = 5;
@@ -21,12 +21,6 @@ const MAX_DELTA_BAR_WIDTH = 45;
 const RESULT_COLUMNS = '36px 1fr 72px 90px 48px';
 const QUALIFYING_SESSION_COLUMNS = '36px 1fr 90px 90px 90px 80px';
 const QUALIFYING_TIME_COLUMNS = '36px 1fr 90px 80px';
-
-const HERO_STYLE: React.CSSProperties = {
-    background: 'linear-gradient(110deg, var(--neutral-950), var(--neutral-800))',
-    borderRadius: 'var(--mantine-radius-lg)',
-    color: '#fff',
-};
 
 const getDeltaColor = (delta: number): string => {
     if (delta > 0) {
@@ -42,7 +36,7 @@ const getDeltaColor = (delta: number): string => {
 
 const resultGap = (result: RaceResult) => result.gap ?? result.time ?? result.positionLabel;
 
-const ResultRows = ({ results, round, session, year }: { results: RaceResult[]; round: string; session?: Session; year: string }) => (
+const ResultRows = ({ results, round, session, year }: { results: RaceResult[]; round: number; session?: Session; year: number }) => (
     <>
         {results.map(result => (
             <Link
@@ -83,18 +77,9 @@ const ResultsHeader = () => (
 );
 
 const ChartPlaceholder = ({ text }: { text: string }) => (
-    <Box
-        c="dimmed"
-        fz={13}
-        h={240}
-        style={{
-            alignItems: 'center',
-            display: 'flex',
-            justifyContent: 'center',
-        }}
-    >
+    <Center c="dimmed" fz={13} h={240}>
         {text}
-    </Box>
+    </Center>
 );
 
 const POSITION_TITLE = 'Position Changes';
@@ -162,7 +147,7 @@ const RaceCharts = ({ round, year }: { round: number; year: number }) => {
 
 const RaceDetail = () => {
     const { round, year } = Route.useParams();
-    const { data: race } = useSuspenseQuery(raceDetailQuery(Number(year), Number(round)));
+    const { data: race } = useSuspenseQuery(raceDetailQuery(year, round));
 
     const hasSessions = race.qualifying.some(entry => entry.q1 !== null);
     const qualifyingColumns = hasSessions ? QUALIFYING_SESSION_COLUMNS : QUALIFYING_TIME_COLUMNS;
@@ -184,7 +169,15 @@ const RaceDetail = () => {
 
     return (
         <Stack gap={16}>
-            <Group gap={0} justify="space-between" px={26} py={22} style={HERO_STYLE} wrap="nowrap">
+            <Group
+                className="f1-team-hero"
+                gap={0}
+                justify="space-between"
+                px={26}
+                py={22}
+                style={{ '--hero-color': 'var(--neutral-950)' }}
+                wrap="nowrap"
+            >
                 <div>
                     <Box c="var(--color-sidebar-muted)" fw={700} fz={12} lts="1px">
                         {`ROUND ${race.round} · ${race.season}`}
@@ -258,7 +251,7 @@ const RaceDetail = () => {
 
             <SimpleGrid cols={2} spacing={16}>
                 <Suspense fallback={<ChartPlaceholders text="Loading laps…" />}>
-                    <RaceCharts round={Number(round)} year={Number(year)} />
+                    <RaceCharts round={round} year={year} />
                 </Suspense>
             </SimpleGrid>
 
@@ -377,9 +370,13 @@ const RaceDetail = () => {
 
 export const Route = createFileRoute('/seasons/$year/races/$round')({
     component: RaceDetail,
+    params: {
+        parse: ({ round }) => ({ round: parseRound(round) }),
+        stringify: ({ round }) => ({ round: String(round) }),
+    },
+    // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (params before loader)
     loader: async ({ context, params }) => {
-        const year = parseYear(params.year);
-        const round = parseRound(params.round);
+        const { round, year } = params;
 
         void context.queryClient.prefetchQuery(raceLapsQuery(year, round));
 
@@ -387,7 +384,7 @@ export const Route = createFileRoute('/seasons/$year/races/$round')({
 
         return {
             crumbs: [
-                { label: params.year, params: { year: params.year }, to: '/seasons/$year' },
+                { label: String(year), params: { year }, to: '/seasons/$year' },
                 { label: race.name },
             ],
         };

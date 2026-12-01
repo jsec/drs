@@ -39,7 +39,11 @@ const SortCaret = ({ direction }: { direction: 'asc' | 'desc' | false }) => {
         return <CaretUpIcon className="table-head-caret" size={12} weight="bold" />;
     }
 
-    return direction === 'desc' ? <CaretDownIcon className="table-head-caret" size={12} weight="bold" /> : <CaretUpDownIcon className="table-head-caret table-head-caret--idle" size={12} weight="bold" />;
+    if (direction === 'desc') {
+        return <CaretDownIcon className="table-head-caret" size={12} weight="bold" />;
+    }
+
+    return <CaretUpDownIcon className="table-head-caret table-head-caret--idle" size={12} weight="bold" />;
 };
 
 type CellBodyProps<T extends RowData> = {
@@ -81,6 +85,7 @@ export function DataTable<T extends RowData>({ px = 18, table }: DataTableProps<
                             return (
                                 <TablePrimitive.Th
                                     aria-sort={header.column.getCanSort() ? ARIA_SORT[String(sorted)] : undefined}
+                                    className="f1-column-header"
                                     key={header.id}
                                     scope="col"
                                     style={{

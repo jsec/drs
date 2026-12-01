@@ -2,14 +2,14 @@ import type { Season } from '#/lib/api/seasons';
 
 import { CountryFlag } from '#/components/country-flag';
 import { makeColumns } from '#/components/data-table';
-import { TeamSquare } from '#/components/f1-ui';
+import { TeamBar } from '#/components/f1-ui';
 
 const columnBuilder = makeColumns<Season>();
 
 export const columns = [
     columnBuilder.numeric('season', {
         header: 'SEASON',
-        link: season => ({ params: { year: String(season.season) }, to: '/seasons/$year' }),
+        link: season => ({ params: { year: season.season }, to: '/seasons/$year' }),
         size: 'lg',
         variant: 'display',
         width: '12%',
@@ -36,7 +36,7 @@ export const columns = [
 
             return (
                 <span className="table-cell-entity">
-                    <TeamSquare color={season.wcc.color} />
+                    <TeamBar color={season.wcc.color} size="square" />
                     <span className="table-cell-entity-label">{season.wcc.name}</span>
                 </span>
             );

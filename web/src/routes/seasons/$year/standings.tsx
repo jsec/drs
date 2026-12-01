@@ -1,20 +1,25 @@
-import { Card, Group, Stack } from '@mantine/core';
+import { Card, SegmentedControl, Stack } from '@mantine/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
 
 import { DataTable, useDataTable } from '#/components/data-table';
-import { Pill } from '#/components/f1-ui';
 import { seasonCalendarQuery, seasonOverviewQuery } from '#/data/queries';
-import { parseYear } from '#/lib/route-params';
 
 import { makeConstructorColumns, makeDriverColumns } from './-components/standings-table/columns';
 
+type Tab = 'constructors' | 'drivers';
+
+const TABS: { label: string; value: Tab }[] = [
+    { label: 'Drivers', value: 'drivers' },
+    { label: 'Constructors', value: 'constructors' },
+];
+
 const Standings = () => {
     const { year } = Route.useParams();
-    const { data: overview } = useSuspenseQuery(seasonOverviewQuery(Number(year)));
-    const { data: calendar } = useSuspenseQuery(seasonCalendarQuery(Number(year)));
-    const [tab, setTab] = useState<'constructors' | 'drivers'>('drivers');
+    const { data: overview } = useSuspenseQuery(seasonOverviewQuery(year));
+    const { data: calendar } = useSuspenseQuery(seasonCalendarQuery(year));
+    const [tab, setTab] = useState<Tab>('drivers');
 
     const driverColumns = makeDriverColumns(year);
     const constructorColumns = makeConstructorColumns(year, overview.maxConstructorPoints);
@@ -31,10 +36,12 @@ const Standings = () => {
                 </div>
             </div>
 
-            <Group gap={8} wrap="nowrap">
-                <Pill isActive={tab === 'drivers'} onClick={() => setTab('drivers')}>Drivers</Pill>
-                <Pill isActive={tab === 'constructors'} onClick={() => setTab('constructors')}>Constructors</Pill>
-            </Group>
+            <SegmentedControl
+                data={TABS}
+                onChange={setTab}
+                style={{ alignSelf: 'flex-start' }}
+                value={tab}
+            />
 
             <Card className="f1-table-card">
                 {tab === 'drivers'
@@ -48,7 +55,7 @@ const Standings = () => {
 export const Route = createFileRoute('/seasons/$year/standings')({
     component: Standings,
     loader: async ({ context, params }) => {
-        const year = parseYear(params.year);
+        const { year } = params;
         await Promise.all([
             context.queryClient.ensureQueryData(seasonOverviewQuery(year)),
             context.queryClient.ensureQueryData(seasonCalendarQuery(year)),
@@ -56,7 +63,7 @@ export const Route = createFileRoute('/seasons/$year/standings')({
 
         return {
             crumbs: [
-                { label: params.year, params: { year: params.year }, to: '/seasons/$year' },
+                { label: String(year), params: { year }, to: '/seasons/$year' },
                 { label: 'Standings' },
             ],
         };

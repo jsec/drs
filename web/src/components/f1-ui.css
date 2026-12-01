@@ -61,12 +61,6 @@
   padding: 0;
 }
 
-.f1-pill[data-active="true"] {
-  border-color: var(--mantine-color-text);
-  background: var(--mantine-color-text);
-  color: var(--mantine-color-body);
-}
-
 .f1-trophy-count {
   display: inline-flex;
   align-items: center;

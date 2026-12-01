@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router';
 import type { ConstructorStanding, DriverStanding } from '#/lib/api/seasons';
 
 import { makeColumns } from '#/components/data-table';
-import { TeamBar, TeamSquare } from '#/components/f1-ui';
+import { TeamBar } from '#/components/f1-ui';
 
 const CODE_STYLE = {
     color: 'var(--mantine-color-dimmed)',
@@ -13,7 +13,7 @@ const CODE_STYLE = {
     marginLeft: 8,
 } as const;
 
-export function makeConstructorColumns(year: string, maxConstructorPoints: number) {
+export function makeConstructorColumns(year: number, maxConstructorPoints: number) {
     const columnBuilder = makeColumns<ConstructorStanding>();
 
     return [
@@ -22,7 +22,7 @@ export function makeConstructorColumns(year: string, maxConstructorPoints: numbe
             header: 'CONSTRUCTOR',
             label: standing => standing.name,
             link: standing => ({ params: { constructorId: standing.id, year }, to: '/seasons/$year/constructors/$constructorId' }),
-            visual: standing => <TeamSquare color={standing.color} size="bar" />,
+            visual: standing => <TeamBar color={standing.color} size="wide" />,
             width: '240px',
         }),
         columnBuilder.custom({
@@ -41,7 +41,7 @@ export function makeConstructorColumns(year: string, maxConstructorPoints: numbe
     ];
 }
 
-export function makeDriverColumns(year: string) {
+export function makeDriverColumns(year: number) {
     const columnBuilder = makeColumns<DriverStanding>();
 
     return [

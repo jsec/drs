@@ -1,9 +1,8 @@
 import type { MantineColorsTuple } from '@mantine/core';
 
 import { LineChart } from '@mantine/charts';
-import { Card, createTheme, Progress, Table } from '@mantine/core';
+import { Anchor, Card, createTheme, Progress, Table } from '@mantine/core';
 
-// F1 red
 const f1: MantineColorsTuple = [
     '#fff1f0',
     '#ffdedc',
@@ -47,6 +46,11 @@ export const theme = createTheme({
     black: '#15151e',
     colors: { dark, f1, gray },
     components: {
+        Anchor: Anchor.extend({
+            defaultProps: {
+                c: 'var(--mantine-primary-color-filled)',
+            },
+        }),
         Card: Card.extend({
             defaultProps: {
                 bg: 'var(--mantine-color-default)',

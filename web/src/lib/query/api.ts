@@ -12,5 +12,4 @@ export const api = ky.create({
             },
         ],
     },
-    timeout: 10_000,
 });

@@ -101,6 +101,5 @@ export const DriverRaceSchema = z.object({
 export const DriverShortSummaryListSchema = z.array(DriverShortSummarySchema);
 
 export type DriverRace = z.infer<typeof DriverRaceSchema>;
-export type DriverSeason = z.infer<typeof DriverSeasonSchema>;
 export type DriverSeasonRace = z.infer<typeof DriverSeasonRaceSchema>;
 export type DriverShortSummary = z.infer<typeof DriverShortSummarySchema>;

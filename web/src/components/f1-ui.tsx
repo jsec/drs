@@ -1,18 +1,19 @@
 import type { ReactNode } from 'react';
 
-import { Avatar, Button, Card, Group, Text } from '@mantine/core';
+import { Avatar, Box, Card, Group, Text } from '@mantine/core';
 import { TrophyIcon } from '@phosphor-icons/react';
 
 import './f1-ui.css';
 
 const AVATAR_SIZE = { lg: 44, md: 30 } as const;
 const AVATAR_FONT_RATIO = 0.36;
-const BAR_HEIGHT = {
-    lg: 26,
-    md: 24,
-    sm: 20,
+const BAR_SIZE = {
+    lg: { height: 26, width: 4 },
+    md: { height: 24, width: 4 },
+    sm: { height: 20, width: 4 },
+    square: { height: 14, width: 14 },
+    wide: { height: 30, width: 10 },
 } as const;
-const SQUARE_SIZE = { bar: { height: 30, width: 10 }, dot: { height: 14, width: 14 } } as const;
 
 export const DriverAvatar = ({
     code,
@@ -47,20 +48,15 @@ export const GridHeader = ({
     px?: number;
 }) => {
     return (
-        <div
-            style={{
-                color: 'var(--mantine-color-dimmed)',
-                display: 'grid',
-                fontSize: 10.5,
-                fontWeight: 700,
-                gridTemplateColumns: columns,
-                letterSpacing: '0.5px',
-                padding: `0 ${px}px 8px`,
-                textTransform: 'uppercase',
-            }}
+        <Box
+            className="f1-column-header"
+            display="grid"
+            pb={8}
+            px={px}
+            style={{ gridTemplateColumns: columns }}
         >
             {children}
-        </div>
+        </Box>
     );
 };
 
@@ -74,30 +70,6 @@ export const MiniStat = ({ label, value }: { label: string; value: ReactNode }) 
                 {label}
             </div>
         </Card>
-    );
-};
-
-export const Pill = ({
-    children,
-    isActive,
-    onClick,
-}: {
-    children: ReactNode;
-    isActive: boolean;
-    onClick: () => void;
-}) => {
-    return (
-        <Button
-            aria-pressed={isActive}
-            className="f1-pill"
-            data-active={isActive}
-            onClick={onClick}
-            size="sm"
-            type="button"
-            variant="default"
-        >
-            {children}
-        </Button>
     );
 };
 
@@ -166,27 +138,7 @@ export const TeamBar = ({
     size = 'lg',
 }: {
     color: string;
-    size?: keyof typeof BAR_HEIGHT;
-}) => {
-    return (
-        <div
-            style={{
-                background: color,
-                borderRadius: 4,
-                flexShrink: 0,
-                height: BAR_HEIGHT[size],
-                width: 4,
-            }}
-        />
-    );
-};
-
-export const TeamSquare = ({
-    color,
-    size = 'dot',
-}: {
-    color: string;
-    size?: keyof typeof SQUARE_SIZE;
+    size?: keyof typeof BAR_SIZE;
 }) => {
     return (
         <div
@@ -194,8 +146,8 @@ export const TeamSquare = ({
                 background: color,
                 borderRadius: 3,
                 flexShrink: 0,
-                height: SQUARE_SIZE[size].height,
-                width: SQUARE_SIZE[size].width,
+                height: BAR_SIZE[size].height,
+                width: BAR_SIZE[size].width,
             }}
         />
     );

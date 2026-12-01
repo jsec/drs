@@ -1,14 +1,14 @@
 import { LineChart } from '@mantine/charts';
-import { Box, Group, SimpleGrid, Stack, Text } from '@mantine/core';
+import { SimpleGrid, Stack, Text } from '@mantine/core';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 
 import type { DriverSeasonRace } from '#/lib/api/drivers';
 
+import { CareerHero } from '#/components/career-hero';
 import { GridHeader, MiniStat, SectionCard } from '#/components/f1-ui';
 import { driverSeasonQuery } from '#/data/queries';
 import { formatPosition, isNumericPosition } from '#/lib/format';
-import { parseYear } from '#/lib/route-params';
 
 const COLUMNS = '44px 1fr 70px 70px 70px 60px';
 const SPRINT_COLUMNS = `${COLUMNS} 80px`;
@@ -37,7 +37,7 @@ function raceStatus(race: DriverSeasonRace): [label: string, color: string] {
 
 const DriverSeason = () => {
     const { driverId, year } = Route.useParams();
-    const { data: driver } = useSuspenseQuery(driverSeasonQuery(Number(year), driverId));
+    const { data: driver } = useSuspenseQuery(driverSeasonQuery(year, driverId));
     const color = driver.constructor.color;
     const hasSprints = driver.races.some(race => race.sprint !== null);
     const columns = hasSprints ? SPRINT_COLUMNS : COLUMNS;
@@ -51,60 +51,13 @@ const DriverSeason = () => {
 
     return (
         <Stack gap={16}>
-            <Group
-                className="f1-team-hero"
-                gap={24}
-                pos="relative"
-                px={28}
-                py={24}
-                style={{ '--hero-color': color, 'overflow': 'hidden' }}
-                wrap="nowrap"
-            >
-                <Box
-                    ff="var(--mantine-font-family-headings)"
-                    fw={700}
-                    fz={140}
-                    opacity={0.18}
-                    pos="absolute"
-                    right={24}
-                    style={{ lineHeight: 0.8, transform: 'translateY(-50%)' }}
-                    top="50%"
-                >
-                    {driver.carNumber}
-                </Box>
-                <Group
-                    fw={700}
-                    fz={24}
-                    h={78}
-                    justify="center"
-                    style={{
-                        background: 'rgba(255,255,255,.18)',
-                        border: '2px solid rgba(255,255,255,.5)',
-                        borderRadius: '50%',
-                        flexShrink: 0,
-                    }}
-                    w={78}
-                    wrap="nowrap"
-                >
-                    {driver.code}
-                </Group>
-                <Box pr={130} style={{ zIndex: 1 }}>
-                    <Box fw={700} fz={12} lts="1px" opacity={0.85}>
-                        {`${driver.constructor.name} · ${carNumber}`}
-                    </Box>
-                    <Box
-                        className="f1-display"
-                        fw={700}
-                        fz={30}
-                        style={{ whiteSpace: 'nowrap' }}
-                    >
-                        {driver.name}
-                    </Box>
-                    <Box fz={13} opacity={0.9}>
-                        {`${driver.country} · Championship ${formatPosition(driver.position)}`}
-                    </Box>
-                </Box>
-            </Group>
+            <CareerHero
+                color={color}
+                countryCode={driver.countryCode}
+                mark={driver.code}
+                subtitle={`${driver.constructor.name} · ${carNumber} · ${driver.country} · Championship ${formatPosition(driver.position)}`}
+                title={driver.name}
+            />
 
             <SimpleGrid cols={6} spacing={8}>
                 <MiniStat label="POINTS" value={driver.points} />
@@ -159,7 +112,7 @@ const DriverSeason = () => {
                             key={race.round}
                             params={{
                                 driverId,
-                                round: String(race.round),
+                                round: race.round,
                                 year,
                             }}
                             style={{ '--cols': columns }}
@@ -187,12 +140,12 @@ const DriverSeason = () => {
 export const Route = createFileRoute('/seasons/$year/drivers/$driverId/')({
     component: DriverSeason,
     loader: async ({ context, params }) => {
-        const year = parseYear(params.year);
+        const { year } = params;
         const driver = await context.queryClient.ensureQueryData(driverSeasonQuery(year, params.driverId));
 
         return {
             crumbs: [
-                { label: params.year, params: { year: params.year }, to: '/seasons/$year' },
+                { label: String(year), params: { year }, to: '/seasons/$year' },
                 { label: driver.name },
             ],
         };

@@ -17,6 +17,7 @@ import { Route as ConstructorsConstructorIdRouteImport } from './routes/construc
 import { Route as DriversIndexRouteImport } from './routes/drivers/index'
 import { Route as DriversDriverIdRouteImport } from './routes/drivers/$driverId'
 import { Route as SeasonsIndexRouteImport } from './routes/seasons/index'
+import { Route as SeasonsYearRouteRouteImport } from './routes/seasons/$year/route'
 import { Route as SeasonsYearIndexRouteImport } from './routes/seasons/$year/index'
 import { Route as SeasonsYearStandingsRouteImport } from './routes/seasons/$year/standings'
 import { Route as SeasonsYearRacesRoundRouteImport } from './routes/seasons/$year/races/$round'
@@ -65,42 +66,48 @@ const SeasonsIndexRoute = SeasonsIndexRouteImport.update({
   path: '/seasons/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SeasonsYearIndexRoute = SeasonsYearIndexRouteImport.update({
-  id: '/seasons/$year/',
-  path: '/seasons/$year/',
+const SeasonsYearRouteRoute = SeasonsYearRouteRouteImport.update({
+  id: '/seasons/$year',
+  path: '/seasons/$year',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SeasonsYearIndexRoute = SeasonsYearIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SeasonsYearRouteRoute,
 } as any)
 const SeasonsYearStandingsRoute = SeasonsYearStandingsRouteImport.update({
-  id: '/seasons/$year/standings',
-  path: '/seasons/$year/standings',
-  getParentRoute: () => rootRouteImport,
+  id: '/standings',
+  path: '/standings',
+  getParentRoute: () => SeasonsYearRouteRoute,
 } as any)
 const SeasonsYearRacesRoundRoute = SeasonsYearRacesRoundRouteImport.update({
-  id: '/seasons/$year/races/$round',
-  path: '/seasons/$year/races/$round',
-  getParentRoute: () => rootRouteImport,
+  id: '/races/$round',
+  path: '/races/$round',
+  getParentRoute: () => SeasonsYearRouteRoute,
 } as any)
 const SeasonsYearConstructorsConstructorIdIndexRoute =
   SeasonsYearConstructorsConstructorIdIndexRouteImport.update({
-    id: '/seasons/$year/constructors/$constructorId/',
-    path: '/seasons/$year/constructors/$constructorId/',
-    getParentRoute: () => rootRouteImport,
+    id: '/constructors/$constructorId/',
+    path: '/constructors/$constructorId/',
+    getParentRoute: () => SeasonsYearRouteRoute,
   } as any)
 const SeasonsYearDriversDriverIdIndexRoute =
   SeasonsYearDriversDriverIdIndexRouteImport.update({
-    id: '/seasons/$year/drivers/$driverId/',
-    path: '/seasons/$year/drivers/$driverId/',
-    getParentRoute: () => rootRouteImport,
+    id: '/drivers/$driverId/',
+    path: '/drivers/$driverId/',
+    getParentRoute: () => SeasonsYearRouteRoute,
   } as any)
 const SeasonsYearDriversDriverIdRacesRoundRoute =
   SeasonsYearDriversDriverIdRacesRoundRouteImport.update({
-    id: '/seasons/$year/drivers/$driverId/races/$round',
-    path: '/seasons/$year/drivers/$driverId/races/$round',
-    getParentRoute: () => rootRouteImport,
+    id: '/drivers/$driverId/races/$round',
+    path: '/drivers/$driverId/races/$round',
+    getParentRoute: () => SeasonsYearRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/seasons/$year': typeof SeasonsYearRouteRouteWithChildren
   '/circuits/$circuitId': typeof CircuitsCircuitIdRoute
   '/constructors/$constructorId': typeof ConstructorsConstructorIdRoute
   '/drivers/$driverId': typeof DriversDriverIdRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/seasons/$year': typeof SeasonsYearRouteRouteWithChildren
   '/circuits/$circuitId': typeof CircuitsCircuitIdRoute
   '/constructors/$constructorId': typeof ConstructorsConstructorIdRoute
   '/drivers/$driverId': typeof DriversDriverIdRoute
@@ -152,6 +160,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/seasons/$year'
     | '/circuits/$circuitId'
     | '/constructors/$constructorId'
     | '/drivers/$driverId'
@@ -184,6 +193,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/seasons/$year'
     | '/circuits/$circuitId'
     | '/constructors/$constructorId'
     | '/drivers/$driverId'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SeasonsYearRouteRoute: typeof SeasonsYearRouteRouteWithChildren
   CircuitsCircuitIdRoute: typeof CircuitsCircuitIdRoute
   ConstructorsConstructorIdRoute: typeof ConstructorsConstructorIdRoute
   DriversDriverIdRoute: typeof DriversDriverIdRoute
@@ -208,12 +219,6 @@ export interface RootRouteChildren {
   ConstructorsIndexRoute: typeof ConstructorsIndexRoute
   DriversIndexRoute: typeof DriversIndexRoute
   SeasonsIndexRoute: typeof SeasonsIndexRoute
-  SeasonsYearStandingsRoute: typeof SeasonsYearStandingsRoute
-  SeasonsYearIndexRoute: typeof SeasonsYearIndexRoute
-  SeasonsYearRacesRoundRoute: typeof SeasonsYearRacesRoundRoute
-  SeasonsYearConstructorsConstructorIdIndexRoute: typeof SeasonsYearConstructorsConstructorIdIndexRoute
-  SeasonsYearDriversDriverIdIndexRoute: typeof SeasonsYearDriversDriverIdIndexRoute
-  SeasonsYearDriversDriverIdRacesRoundRoute: typeof SeasonsYearDriversDriverIdRacesRoundRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -274,60 +279,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeasonsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/seasons/$year': {
+      id: '/seasons/$year'
+      path: '/seasons/$year'
+      fullPath: '/seasons/$year'
+      preLoaderRoute: typeof SeasonsYearRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/seasons/$year/': {
       id: '/seasons/$year/'
-      path: '/seasons/$year'
+      path: '/'
       fullPath: '/seasons/$year/'
       preLoaderRoute: typeof SeasonsYearIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SeasonsYearRouteRoute
     }
     '/seasons/$year/standings': {
       id: '/seasons/$year/standings'
-      path: '/seasons/$year/standings'
+      path: '/standings'
       fullPath: '/seasons/$year/standings'
       preLoaderRoute: typeof SeasonsYearStandingsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SeasonsYearRouteRoute
     }
     '/seasons/$year/races/$round': {
       id: '/seasons/$year/races/$round'
-      path: '/seasons/$year/races/$round'
+      path: '/races/$round'
       fullPath: '/seasons/$year/races/$round'
       preLoaderRoute: typeof SeasonsYearRacesRoundRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SeasonsYearRouteRoute
     }
     '/seasons/$year/constructors/$constructorId/': {
       id: '/seasons/$year/constructors/$constructorId/'
-      path: '/seasons/$year/constructors/$constructorId'
+      path: '/constructors/$constructorId'
       fullPath: '/seasons/$year/constructors/$constructorId/'
       preLoaderRoute: typeof SeasonsYearConstructorsConstructorIdIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SeasonsYearRouteRoute
     }
     '/seasons/$year/drivers/$driverId/': {
       id: '/seasons/$year/drivers/$driverId/'
-      path: '/seasons/$year/drivers/$driverId'
+      path: '/drivers/$driverId'
       fullPath: '/seasons/$year/drivers/$driverId/'
       preLoaderRoute: typeof SeasonsYearDriversDriverIdIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SeasonsYearRouteRoute
     }
     '/seasons/$year/drivers/$driverId/races/$round': {
       id: '/seasons/$year/drivers/$driverId/races/$round'
-      path: '/seasons/$year/drivers/$driverId/races/$round'
+      path: '/drivers/$driverId/races/$round'
       fullPath: '/seasons/$year/drivers/$driverId/races/$round'
       preLoaderRoute: typeof SeasonsYearDriversDriverIdRacesRoundRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof SeasonsYearRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  CircuitsCircuitIdRoute: CircuitsCircuitIdRoute,
-  ConstructorsConstructorIdRoute: ConstructorsConstructorIdRoute,
-  DriversDriverIdRoute: DriversDriverIdRoute,
-  CircuitsIndexRoute: CircuitsIndexRoute,
-  ConstructorsIndexRoute: ConstructorsIndexRoute,
-  DriversIndexRoute: DriversIndexRoute,
-  SeasonsIndexRoute: SeasonsIndexRoute,
+interface SeasonsYearRouteRouteChildren {
+  SeasonsYearStandingsRoute: typeof SeasonsYearStandingsRoute
+  SeasonsYearIndexRoute: typeof SeasonsYearIndexRoute
+  SeasonsYearRacesRoundRoute: typeof SeasonsYearRacesRoundRoute
+  SeasonsYearConstructorsConstructorIdIndexRoute: typeof SeasonsYearConstructorsConstructorIdIndexRoute
+  SeasonsYearDriversDriverIdIndexRoute: typeof SeasonsYearDriversDriverIdIndexRoute
+  SeasonsYearDriversDriverIdRacesRoundRoute: typeof SeasonsYearDriversDriverIdRacesRoundRoute
+}
+
+const SeasonsYearRouteRouteChildren: SeasonsYearRouteRouteChildren = {
   SeasonsYearStandingsRoute: SeasonsYearStandingsRoute,
   SeasonsYearIndexRoute: SeasonsYearIndexRoute,
   SeasonsYearRacesRoundRoute: SeasonsYearRacesRoundRoute,
@@ -336,6 +349,21 @@ const rootRouteChildren: RootRouteChildren = {
   SeasonsYearDriversDriverIdIndexRoute: SeasonsYearDriversDriverIdIndexRoute,
   SeasonsYearDriversDriverIdRacesRoundRoute:
     SeasonsYearDriversDriverIdRacesRoundRoute,
+}
+
+const SeasonsYearRouteRouteWithChildren =
+  SeasonsYearRouteRoute._addFileChildren(SeasonsYearRouteRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  SeasonsYearRouteRoute: SeasonsYearRouteRouteWithChildren,
+  CircuitsCircuitIdRoute: CircuitsCircuitIdRoute,
+  ConstructorsConstructorIdRoute: ConstructorsConstructorIdRoute,
+  DriversDriverIdRoute: DriversDriverIdRoute,
+  CircuitsIndexRoute: CircuitsIndexRoute,
+  ConstructorsIndexRoute: ConstructorsIndexRoute,
+  DriversIndexRoute: DriversIndexRoute,
+  SeasonsIndexRoute: SeasonsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

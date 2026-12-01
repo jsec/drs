@@ -5,13 +5,6 @@
 .data-table tbody tr {
   border-top: 1px solid var(--mantine-color-default-border);
 }
-.data-table th {
-  color: var(--mantine-color-dimmed);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
 .data-table td {
   min-width: 0;
 }
