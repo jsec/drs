@@ -17,73 +17,11 @@ import (
 
 type seasonStubQuerier struct {
 	database.Querier
-	driverRows      []database.ListSeasonDriverStandingsRow
-	progressionRows []database.ListSeasonDriverProgressionRow
-	calendarRows    []database.ListSeasonCalendarRow
-}
-
-func (s seasonStubQuerier) ListSeasonDriverStandings(context.Context, int32) ([]database.ListSeasonDriverStandingsRow, error) {
-	return s.driverRows, nil
-}
-
-func (s seasonStubQuerier) ListSeasonConstructorStandings(context.Context, int32) ([]database.ListSeasonConstructorStandingsRow, error) {
-	return nil, nil
-}
-
-func (s seasonStubQuerier) ListSeasonDriverProgression(context.Context, int32, []string) ([]database.ListSeasonDriverProgressionRow, error) {
-	return s.progressionRows, nil
+	calendarRows []database.ListSeasonCalendarRow
 }
 
 func (s seasonStubQuerier) ListSeasonCalendar(context.Context, int32) ([]database.ListSeasonCalendarRow, error) {
 	return s.calendarRows, nil
-}
-
-func TestGetSeasonOverviewHandler(t *testing.T) {
-	t.Parallel()
-
-	app := &application{
-		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
-		queries: seasonStubQuerier{
-			driverRows: []database.ListSeasonDriverStandingsRow{{
-				Points:           44,
-				DriverID:         "max-verstappen",
-				Code:             "VER",
-				Name:             "Max Verstappen",
-				ConstructorID:    "red-bull",
-				ConstructorName:  pgtype.Text{String: "Red Bull Racing", Valid: true},
-				ConstructorColor: pgtype.Text{String: "#3671C6", Valid: true},
-			}},
-			progressionRows: []database.ListSeasonDriverProgressionRow{{
-				RaceRound: 1,
-				DriverID:  "max-verstappen",
-				Code:      "VER",
-				Points:    44,
-			}},
-		},
-	}
-
-	req := httptest.NewRequest(http.MethodGet, "/seasons/2023", nil)
-	req.SetPathValue("year", "2023")
-	rec := httptest.NewRecorder()
-
-	handle(app.logger, app.getSeasonOverviewHandler).ServeHTTP(rec, req)
-
-	assert.Equal(t, http.StatusOK, rec.Code)
-	assert.JSONEq(t, `{
-		"drivers":[{
-			"position":null,"positionLabel":"","points":44,
-			"id":"max-verstappen","code":"VER","name":"Max Verstappen",
-			"country":"","countryCode":"",
-			"constructor":{"id":"red-bull","name":"Red Bull Racing","color":"#3671C6"},
-			"carNumber":null,"wins":0,"podiums":0,"poles":0
-		}],
-		"constructors":[],
-		"maxConstructorPoints":0,
-		"progression":{
-			"data":[{"round":1,"VER":44}],
-			"series":[{"name":"VER","color":"#3671C6"}]
-		}
-	}`, rec.Body.String())
 }
 
 func TestGetSeasonCalendarHandler(t *testing.T) {

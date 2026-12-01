@@ -26,7 +26,7 @@ SELECT
     rr.elapsed_time,
     rr.gap,
     rr.status_category,
-    rr.points AS points,
+    rr.points,
     rr.pit_stop_count,
     rr.time_penalty,
     rr.is_win,
@@ -190,7 +190,7 @@ SELECT
     sr.elapsed_time,
     sr.gap,
     sr.status_category,
-    sr.points AS points,
+    sr.points,
     sr.time_penalty,
     sr.is_win,
     sr.is_grid_p1
@@ -325,7 +325,7 @@ func (q *Queries) ListDriverRacePitStops(ctx context.Context, raceID int32, driv
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListDriverRacePitStopsRow{}
+	var items []ListDriverRacePitStopsRow
 	for rows.Next() {
 		var i ListDriverRacePitStopsRow
 		if err := rows.Scan(&i.StopNumber, &i.LapNumber, &i.Duration); err != nil {
@@ -347,7 +347,7 @@ SELECT DISTINCT ON (rr.race_round)
     rr.position_text AS position_label,
     rr.finish_position AS position,
     rr.status_category,
-    rr.points AS points,
+    rr.points,
     sr.position_text AS sprint_position_label,
     coalesce(sr.points, 0) AS sprint_points
 FROM effone.race_results rr
@@ -378,7 +378,7 @@ func (q *Queries) ListDriverSeasonRaces(ctx context.Context, season int32, drive
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListDriverSeasonRacesRow{}
+	var items []ListDriverSeasonRacesRow
 	for rows.Next() {
 		var i ListDriverSeasonRacesRow
 		if err := rows.Scan(
@@ -440,7 +440,7 @@ func (q *Queries) ListDriverSeasons(ctx context.Context, driverID string) ([]Lis
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListDriverSeasonsRow{}
+	var items []ListDriverSeasonsRow
 	for rows.Next() {
 		var i ListDriverSeasonsRow
 		if err := rows.Scan(
@@ -503,7 +503,7 @@ func (q *Queries) ListDrivers(ctx context.Context) ([]ListDriversRow, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListDriversRow{}
+	var items []ListDriversRow
 	for rows.Next() {
 		var i ListDriversRow
 		if err := rows.Scan(

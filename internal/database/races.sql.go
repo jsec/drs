@@ -126,7 +126,7 @@ func (q *Queries) ListQualifyingResults(ctx context.Context, raceID int32) ([]Li
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListQualifyingResultsRow{}
+	var items []ListQualifyingResultsRow
 	for rows.Next() {
 		var i ListQualifyingResultsRow
 		if err := rows.Scan(
@@ -189,7 +189,7 @@ func (q *Queries) ListRaceLapTimes(ctx context.Context, raceID int32, session st
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListRaceLapTimesRow{}
+	var items []ListRaceLapTimesRow
 	for rows.Next() {
 		var i ListRaceLapTimesRow
 		if err := rows.Scan(
@@ -224,7 +224,7 @@ SELECT
     rr.elapsed_time,
     rr.gap,
     rr.status,
-    rr.points AS points
+    rr.points
 FROM effone.race_results AS rr
 JOIN effone.drivers AS d
     ON rr.driver_id = d.driver_id
@@ -257,7 +257,7 @@ func (q *Queries) ListRaceResults(ctx context.Context, raceID int32) ([]ListRace
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListRaceResultsRow{}
+	var items []ListRaceResultsRow
 	for rows.Next() {
 		var i ListRaceResultsRow
 		if err := rows.Scan(
@@ -301,7 +301,7 @@ SELECT
     sr.elapsed_time,
     sr.gap,
     sr.status,
-    sr.points AS points
+    sr.points
 FROM effone.sprint_results AS sr
 JOIN effone.drivers AS d
     ON sr.driver_id = d.driver_id
@@ -334,7 +334,7 @@ func (q *Queries) ListSprintResults(ctx context.Context, raceID int32) ([]ListSp
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListSprintResultsRow{}
+	var items []ListSprintResultsRow
 	for rows.Next() {
 		var i ListSprintResultsRow
 		if err := rows.Scan(

@@ -301,7 +301,6 @@ CREATE TABLE effone.race_results (
     is_driver_of_the_day boolean NOT NULL,
     is_fastest_lap boolean NOT NULL,
     is_grand_slam boolean NOT NULL,
-    is_grid_p1 boolean NOT NULL,
     is_podium boolean NOT NULL,
     is_pole_position boolean NOT NULL,
     is_start boolean NOT NULL,
@@ -375,10 +374,7 @@ CREATE TABLE effone.sprint_results (
     finish_position integer,
     gap text,
     grid_position integer,
-    is_dnf boolean NOT NULL,
     is_grid_p1 boolean NOT NULL,
-    is_podium boolean NOT NULL,
-    is_start boolean NOT NULL,
     is_win boolean NOT NULL,
     points numeric(8,2) NOT NULL,
     position_text text NOT NULL,
@@ -530,52 +526,52 @@ ALTER TABLE ONLY effone.sprint_results
 
 
 --
--- Name: 6defef6fb2883ace7109ce4309f6f104; Type: INDEX; Schema: effone; Owner: -
+-- Name: 062b9c430545b901d79dc7c5c89587fb; Type: INDEX; Schema: effone; Owner: -
 --
 
-CREATE INDEX "6defef6fb2883ace7109ce4309f6f104" ON effone.race_results USING btree (season, driver_id);
-
-
---
--- Name: 744292b5b3e43b58f2821ae64fd49b9f; Type: INDEX; Schema: effone; Owner: -
---
-
-CREATE INDEX "744292b5b3e43b58f2821ae64fd49b9f" ON effone.constructor_standings_snapshots USING btree (season, constructor_id);
+CREATE INDEX "062b9c430545b901d79dc7c5c89587fb" ON effone.sprint_results USING btree (season, driver_id);
 
 
 --
--- Name: 905db97f33987381b53866035a4cdd0b; Type: INDEX; Schema: effone; Owner: -
+-- Name: 0a249dc8a59209e989046940fd27f99e; Type: INDEX; Schema: effone; Owner: -
 --
 
-CREATE INDEX "905db97f33987381b53866035a4cdd0b" ON effone.sprint_results USING btree (season, driver_id);
-
-
---
--- Name: 91b7244389d8557e8dda485506a0fb1a; Type: INDEX; Schema: effone; Owner: -
---
-
-CREATE INDEX "91b7244389d8557e8dda485506a0fb1a" ON effone.driver_standings_snapshots USING btree (season, driver_id);
+CREATE INDEX "0a249dc8a59209e989046940fd27f99e" ON effone.driver_standings_snapshots USING btree (season, driver_id);
 
 
 --
--- Name: a409a643d986f94a37194aa5881c4d0e; Type: INDEX; Schema: effone; Owner: -
+-- Name: 1c5816f4cbec7542c99fed943be22561; Type: INDEX; Schema: effone; Owner: -
 --
 
-CREATE INDEX a409a643d986f94a37194aa5881c4d0e ON effone.races USING btree (circuit_id);
-
-
---
--- Name: cf6b86ee31383a8ea53b99e6eb65bf75; Type: INDEX; Schema: effone; Owner: -
---
-
-CREATE INDEX cf6b86ee31383a8ea53b99e6eb65bf75 ON effone.races USING btree (season, race_round);
+CREATE INDEX "1c5816f4cbec7542c99fed943be22561" ON effone.driver_season_constructor_summaries USING btree (driver_id, season);
 
 
 --
--- Name: f848e467e9e26615119d0ba4bafb22e8; Type: INDEX; Schema: effone; Owner: -
+-- Name: 2a04a7d754de0c0131c23e1d521be8cc; Type: INDEX; Schema: effone; Owner: -
 --
 
-CREATE INDEX f848e467e9e26615119d0ba4bafb22e8 ON effone.driver_season_constructor_summaries USING btree (driver_id, season);
+CREATE INDEX "2a04a7d754de0c0131c23e1d521be8cc" ON effone.races USING btree (season, race_round);
+
+
+--
+-- Name: 535fda9a7ff23cafcf6a61acbdfc9144; Type: INDEX; Schema: effone; Owner: -
+--
+
+CREATE INDEX "535fda9a7ff23cafcf6a61acbdfc9144" ON effone.races USING btree (circuit_id);
+
+
+--
+-- Name: 6d156cf4d9c631a132e89f93a52aa91b; Type: INDEX; Schema: effone; Owner: -
+--
+
+CREATE INDEX "6d156cf4d9c631a132e89f93a52aa91b" ON effone.race_results USING btree (season, driver_id);
+
+
+--
+-- Name: 7fd75e70ba699672fc9d9fa63c06fbbe; Type: INDEX; Schema: effone; Owner: -
+--
+
+CREATE INDEX "7fd75e70ba699672fc9d9fa63c06fbbe" ON effone.constructor_standings_snapshots USING btree (season, constructor_id);
 
 
 --

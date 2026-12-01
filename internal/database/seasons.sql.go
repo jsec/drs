@@ -57,7 +57,7 @@ func (q *Queries) ListSeasonCalendar(ctx context.Context, season int32) ([]ListS
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListSeasonCalendarRow{}
+	var items []ListSeasonCalendarRow
 	for rows.Next() {
 		var i ListSeasonCalendarRow
 		if err := rows.Scan(
@@ -95,7 +95,7 @@ WITH latest_round AS (
 SELECT
     css.position,
     css.position_text AS position_label,
-    css.points AS points,
+    css.points,
     css.constructor_id,
     css.engine_manufacturer_id AS engine_id,
     CASE
@@ -131,7 +131,7 @@ func (q *Queries) ListSeasonConstructorStandings(ctx context.Context, season int
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListSeasonConstructorStandingsRow{}
+	var items []ListSeasonConstructorStandingsRow
 	for rows.Next() {
 		var i ListSeasonConstructorStandingsRow
 		if err := rows.Scan(
@@ -159,7 +159,7 @@ SELECT
     dss.race_round,
     dss.driver_id,
     dss.driver_code AS code,
-    dss.points AS points
+    dss.points
 FROM effone.driver_standings_snapshots AS dss
 WHERE dss.season = $1
     AND dss.driver_id = ANY($2::text[])
@@ -179,7 +179,7 @@ func (q *Queries) ListSeasonDriverProgression(ctx context.Context, season int32,
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListSeasonDriverProgressionRow{}
+	var items []ListSeasonDriverProgressionRow
 	for rows.Next() {
 		var i ListSeasonDriverProgressionRow
 		if err := rows.Scan(
@@ -207,7 +207,7 @@ WITH latest_round AS (
 SELECT
     dss.position,
     dss.position_text AS position_label,
-    dss.points AS points,
+    dss.points,
     dss.driver_id,
     dss.driver_code AS code,
     dss.driver_name AS name,
@@ -258,7 +258,7 @@ func (q *Queries) ListSeasonDriverStandings(ctx context.Context, season int32) (
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListSeasonDriverStandingsRow{}
+	var items []ListSeasonDriverStandingsRow
 	for rows.Next() {
 		var i ListSeasonDriverStandingsRow
 		if err := rows.Scan(
@@ -321,7 +321,7 @@ func (q *Queries) ListSeasons(ctx context.Context) ([]ListSeasonsRow, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListSeasonsRow{}
+	var items []ListSeasonsRow
 	for rows.Next() {
 		var i ListSeasonsRow
 		if err := rows.Scan(

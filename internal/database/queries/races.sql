@@ -40,7 +40,7 @@ SELECT
     rr.elapsed_time,
     rr.gap,
     rr.status,
-    rr.points AS points
+    rr.points
 FROM effone.race_results AS rr
 JOIN effone.drivers AS d
     ON rr.driver_id = d.driver_id
@@ -64,7 +64,7 @@ SELECT
     sr.elapsed_time,
     sr.gap,
     sr.status,
-    sr.points AS points
+    sr.points
 FROM effone.sprint_results AS sr
 JOIN effone.drivers AS d
     ON sr.driver_id = d.driver_id

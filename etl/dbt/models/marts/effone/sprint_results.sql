@@ -19,7 +19,8 @@ select
     results.sprint_time as elapsed_time,
     results.time_penalty,
     results.gap,
-    {{ result_status_columns() }}
+    {{ result_status_columns() }},
+    coalesce(results.grid_position_number = 1, false) as is_grid_p1
 from {{ ref("stg_f1db__sprint_race_result") }} as results
 join {{ ref("stg_f1db__race") }} as races on results.race_id = races.race_id
 join {{ ref("stg_f1db__driver") }} as drivers on results.driver_id = drivers.driver_id

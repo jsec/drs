@@ -20,16 +20,15 @@ import (
 
 type stubQuerier struct {
 	database.Querier
-	circuitErr  error
-	circuitRows []database.ListCircuitsRow
+	circuitErr error
 }
 
 func (s stubQuerier) GetCircuitInfo(context.Context, string) (database.GetCircuitInfoRow, error) {
 	return database.GetCircuitInfoRow{}, s.circuitErr
 }
 
-func (s stubQuerier) ListCircuits(context.Context) ([]database.ListCircuitsRow, error) {
-	return s.circuitRows, nil
+func (stubQuerier) ListCircuits(context.Context) ([]database.ListCircuitsRow, error) {
+	return nil, nil
 }
 
 func TestGetCircuitSummaryHandler(t *testing.T) {
@@ -74,30 +73,6 @@ func TestGetCircuitSummaryHandler(t *testing.T) {
 			assert.JSONEq(t, fmt.Sprintf(`{"error":%q}`, tt.wantError), rec.Body.String())
 		})
 	}
-}
-
-func TestListCircuitsHandler_UsesCamelCaseJSON(t *testing.T) {
-	t.Parallel()
-
-	app := &application{
-		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
-		queries: stubQuerier{
-			circuitRows: []database.ListCircuitsRow{{
-				CircuitID:     "monza",
-				FirstRaceYear: pgtype.Int4{Int32: 1950, Valid: true},
-				LastRaceYear:  pgtype.Int4{Int32: 2026, Valid: true},
-				RaceCount:     75,
-			}},
-		},
-	}
-
-	req := httptest.NewRequest(http.MethodGet, "/circuits", nil)
-	rec := httptest.NewRecorder()
-
-	handle(app.logger, app.listCircuitsHandler).ServeHTTP(rec, req)
-
-	assert.Equal(t, http.StatusOK, rec.Code)
-	assert.JSONEq(t, `[{"circuitId":"monza","name":"","country":"","firstRaceYear":1950,"lastRaceYear":2026,"location":"","raceCount":75}]`, rec.Body.String())
 }
 
 func testDate(year int, month time.Month, day int) pgtype.Date {

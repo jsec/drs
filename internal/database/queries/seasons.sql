@@ -22,7 +22,7 @@ WITH latest_round AS (
 SELECT
     dss.position,
     dss.position_text AS position_label,
-    dss.points AS points,
+    dss.points,
     dss.driver_id,
     dss.driver_code AS code,
     dss.driver_name AS name,
@@ -57,7 +57,7 @@ WITH latest_round AS (
 SELECT
     css.position,
     css.position_text AS position_label,
-    css.points AS points,
+    css.points,
     css.constructor_id,
     css.engine_manufacturer_id AS engine_id,
     CASE
@@ -80,7 +80,7 @@ SELECT
     dss.race_round,
     dss.driver_id,
     dss.driver_code AS code,
-    dss.points AS points
+    dss.points
 FROM effone.driver_standings_snapshots AS dss
 WHERE dss.season = sqlc.arg(season)
     AND dss.driver_id = ANY(sqlc.arg(driver_ids)::text[])

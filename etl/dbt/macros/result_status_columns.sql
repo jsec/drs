@@ -23,9 +23,5 @@
         then 'driver_error'
         else 'other_retirement'
     end as status_category,
-    laps is not null as is_start,
-    reason_retired is not null as is_dnf,
-    coalesce(position_display_order = 1, false) as is_win,
-    coalesce(position_display_order <= 3, false) as is_podium,
-    coalesce(grid_position_number = 1, false) as is_grid_p1
+    coalesce(position_display_order = 1, false) as is_win
 {% endmacro %}

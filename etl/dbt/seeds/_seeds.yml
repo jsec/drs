@@ -5,7 +5,6 @@ seeds:
     description: Curated constructor branding colors keyed by F1DB constructor identifier.
     columns:
       - name: constructor_id
-        description: F1DB constructor identifier.
         tests:
           - not_null
           - relationships:
@@ -13,6 +12,5 @@ seeds:
                 to: ref('stg_f1db__constructor')
                 field: constructor_id
       - name: primary_color_hex
-        description: Primary constructor color as a six-digit hex code.
         tests:
           - not_null

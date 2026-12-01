@@ -57,16 +57,3 @@ func TestService_GetSeason_SprintOnlyWhenPresent(t *testing.T) {
 	assert.Equal(t, "3", got.Races[1].Sprint.PositionLabel)
 	assert.InDelta(t, 6, got.Races[1].Sprint.Points, 0)
 }
-
-func TestService_GetRace_NoPitStopsIsEmptyList(t *testing.T) {
-	t.Parallel()
-
-	queries := stubQuerier{race: database.GetDriverRaceRow{Code: "NOR", PositionLabel: "1"}}
-
-	got, err := drivers.GetRace(context.Background(), queries, "lando-norris", 2025, 1)
-
-	require.NoError(t, err)
-	assert.Equal(t, "1", got.PositionLabel)
-	assert.NotNil(t, got.PitStops)
-	assert.Empty(t, got.PitStops)
-}

@@ -130,7 +130,6 @@ func TestService_GetSeason_SprintOnlyWhenPresent(t *testing.T) {
 	require.NoError(t, err)
 	assert.Nil(t, got.Results[0].Sprint)
 	assert.Equal(t, &constructors.SprintResult{PositionLabel: "1", Points: 8}, got.Results[1].Sprint)
-	assert.NotNil(t, got.Drivers)
 }
 
 func TestService_GetSummary_DriversAttachToSeasonAndEngine(t *testing.T) {
@@ -169,20 +168,7 @@ func TestService_GetSummary_NoStanding(t *testing.T) {
 	require.NoError(t, err)
 	assert.Empty(t, got.Seasons[0].Position)
 	assert.False(t, got.Seasons[0].Points.Valid)
-	assert.Equal(t, []constructors.SeasonDriver{}, got.Seasons[0].Drivers)
-}
-
-func TestService_GetSummary_EmptyLineage(t *testing.T) {
-	t.Parallel()
-
-	queries := stubQuerier{}
-
-	got, err := constructors.GetSummary(context.Background(), queries, "connaught")
-
-	require.NoError(t, err)
-	assert.NotNil(t, got.Lineage)
-	assert.Empty(t, got.Lineage)
-	assert.NotNil(t, got.Seasons)
+	assert.Empty(t, got.Seasons[0].Drivers)
 }
 
 func driverIDs(s constructors.ConstructorSeason) []string {

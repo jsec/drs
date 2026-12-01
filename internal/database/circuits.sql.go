@@ -93,7 +93,7 @@ func (q *Queries) GetRacesByCircuitId(ctx context.Context, circuitID string) ([]
 		return nil, err
 	}
 	defer rows.Close()
-	items := []GetRacesByCircuitIdRow{}
+	var items []GetRacesByCircuitIdRow
 	for rows.Next() {
 		var i GetRacesByCircuitIdRow
 		if err := rows.Scan(
@@ -145,7 +145,7 @@ func (q *Queries) ListCircuits(ctx context.Context) ([]ListCircuitsRow, error) {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListCircuitsRow{}
+	var items []ListCircuitsRow
 	for rows.Next() {
 		var i ListCircuitsRow
 		if err := rows.Scan(

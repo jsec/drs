@@ -81,7 +81,7 @@ SELECT DISTINCT ON (rr.race_round)
     rr.position_text AS position_label,
     rr.finish_position AS position,
     rr.status_category,
-    rr.points AS points,
+    rr.points,
     sr.position_text AS sprint_position_label,
     coalesce(sr.points, 0) AS sprint_points
 FROM effone.race_results rr
@@ -108,7 +108,7 @@ SELECT
     rr.elapsed_time,
     rr.gap,
     rr.status_category,
-    rr.points AS points,
+    rr.points,
     rr.pit_stop_count,
     rr.time_penalty,
     rr.is_win,
@@ -164,7 +164,7 @@ SELECT
     sr.elapsed_time,
     sr.gap,
     sr.status_category,
-    sr.points AS points,
+    sr.points,
     sr.time_penalty,
     sr.is_win,
     sr.is_grid_p1

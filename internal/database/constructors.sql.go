@@ -96,7 +96,7 @@ func (q *Queries) ListConstructorLineage(ctx context.Context, constructorID stri
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorLineageRow{}
+	var items []ListConstructorLineageRow
 	for rows.Next() {
 		var i ListConstructorLineageRow
 		if err := rows.Scan(
@@ -147,7 +147,7 @@ func (q *Queries) ListConstructorSeasonDriverSummaries(ctx context.Context, seas
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorSeasonDriverSummariesRow{}
+	var items []ListConstructorSeasonDriverSummariesRow
 	for rows.Next() {
 		var i ListConstructorSeasonDriverSummariesRow
 		if err := rows.Scan(
@@ -194,7 +194,7 @@ func (q *Queries) ListConstructorSeasonDrivers(ctx context.Context, constructorI
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorSeasonDriversRow{}
+	var items []ListConstructorSeasonDriversRow
 	for rows.Next() {
 		var i ListConstructorSeasonDriversRow
 		if err := rows.Scan(
@@ -246,7 +246,7 @@ func (q *Queries) ListConstructorSeasonEntries(ctx context.Context, season int32
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorSeasonEntriesRow{}
+	var items []ListConstructorSeasonEntriesRow
 	for rows.Next() {
 		var i ListConstructorSeasonEntriesRow
 		if err := rows.Scan(
@@ -310,7 +310,7 @@ func (q *Queries) ListConstructorSeasonResults(ctx context.Context, season int32
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorSeasonResultsRow{}
+	var items []ListConstructorSeasonResultsRow
 	for rows.Next() {
 		var i ListConstructorSeasonResultsRow
 		if err := rows.Scan(
@@ -371,7 +371,7 @@ func (q *Queries) ListConstructorSeasons(ctx context.Context, constructorID stri
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorSeasonsRow{}
+	var items []ListConstructorSeasonsRow
 	for rows.Next() {
 		var i ListConstructorSeasonsRow
 		if err := rows.Scan(
@@ -427,7 +427,7 @@ func (q *Queries) ListConstructors(ctx context.Context) ([]ListConstructorsRow, 
 		return nil, err
 	}
 	defer rows.Close()
-	items := []ListConstructorsRow{}
+	var items []ListConstructorsRow
 	for rows.Next() {
 		var i ListConstructorsRow
 		if err := rows.Scan(

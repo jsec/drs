@@ -38,11 +38,6 @@ func GetSummary(ctx context.Context, queries database.Querier, constructorID str
 
 	seasons := make([]ConstructorSeason, 0, len(seasonRows))
 	for _, row := range seasonRows {
-		seasonDrivers := drivers[seasonEngine{row.Season, row.EngineManufacturerID}]
-		if seasonDrivers == nil {
-			seasonDrivers = []SeasonDriver{}
-		}
-
 		seasons = append(seasons, ConstructorSeason{
 			Season:     row.Season,
 			Engine:     row.EngineManufacturerName,
@@ -53,7 +48,7 @@ func GetSummary(ctx context.Context, queries database.Querier, constructorID str
 			Wins:       row.Wins,
 			Podiums:    row.Podiums,
 			Poles:      row.Poles,
-			Drivers:    seasonDrivers,
+			Drivers:    drivers[seasonEngine{row.Season, row.EngineManufacturerID}],
 		})
 	}
 

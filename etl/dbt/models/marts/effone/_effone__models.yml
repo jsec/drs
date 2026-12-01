@@ -14,7 +14,6 @@ models:
           - type: not_null
       - name: circuit_id
         data_type: text
-        description: F1DB circuit identifier.
         constraints:
           - type: not_null
       - name: circuit_name
@@ -72,7 +71,6 @@ models:
           - type: not_null
       - name: constructor_id
         data_type: text
-        description: F1DB constructor identifier.
         constraints:
           - type: not_null
       - name: constructor_name
@@ -99,7 +97,6 @@ models:
           - type: not_null
       - name: primary_color_hex
         data_type: text
-        description: Primary constructor display color as a six-digit hex code.
         constraints:
           - type: check
             expression: "primary_color_hex ~ '^#[0-9A-Fa-f]{6}$'"
@@ -137,17 +134,14 @@ models:
           - type: not_null
       - name: driver_code
         data_type: text
-        description: Short driver code used in race timing and result displays.
         constraints:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: F1DB driver identifier.
         constraints:
           - type: not_null
       - name: driver_name
         data_type: text
-        description: Display name for UI contexts.
         constraints:
           - type: not_null
       - name: first_race_date
@@ -160,7 +154,6 @@ models:
         data_type: date
       - name: nationality
         data_type: text
-        description: Driver nationality display label.
         constraints:
           - type: not_null
       - name: nationality_country_code
@@ -199,7 +192,6 @@ models:
           - type: not_null
       - name: season
         data_type: integer
-        description: Championship year.
         constraints:
           - type: not_null
       - name: wcc_constructor_id
@@ -212,7 +204,7 @@ models:
         data_type: text
 
   - name: races
-    description: One row per race with circuit, pole, winner, and sprint winner fields.
+    description: One row per race with circuit, pole, and winner fields.
     constraints:
       - type: primary_key
         columns:
@@ -237,7 +229,6 @@ models:
           - type: not_null
       - name: race_id
         data_type: integer
-        description: F1DB race identifier.
         constraints:
           - type: not_null
       - name: race_laps
@@ -258,7 +249,6 @@ models:
           - type: not_null
       - name: season
         data_type: integer
-        description: Championship year for the race.
         constraints:
           - type: not_null
       - name: winner_constructor_id
@@ -285,7 +275,6 @@ models:
         data_type: integer
       - name: constructor_id
         data_type: text
-        description: Constructor associated with this official result entry.
         constraints:
           - type: not_null
       - name: constructor_name
@@ -298,7 +287,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver associated with this official result entry.
         constraints:
           - type: not_null
       - name: driver_name
@@ -339,10 +327,6 @@ models:
         data_type: boolean
         constraints:
           - type: not_null
-      - name: is_grid_p1
-        data_type: boolean
-        constraints:
-          - type: not_null
       - name: is_podium
         data_type: boolean
         constraints:
@@ -375,7 +359,6 @@ models:
           - type: not_null
       - name: race_id
         data_type: integer
-        description: Race associated with the result row.
         constraints:
           - type: not_null
       - name: race_name
@@ -411,7 +394,6 @@ models:
         data_type: integer
       - name: constructor_id
         data_type: text
-        description: Constructor associated with this sprint result entry.
         constraints:
           - type: not_null
       - name: constructor_name
@@ -424,7 +406,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver associated with this sprint result entry.
         constraints:
           - type: not_null
       - name: driver_name
@@ -448,20 +429,7 @@ models:
         data_type: text
       - name: grid_position
         data_type: integer
-      - name: is_dnf
-        data_type: boolean
-        description: True when the sprint entry started but did not finish, based on F1DB retirement/status text.
-        constraints:
-          - type: not_null
       - name: is_grid_p1
-        data_type: boolean
-        constraints:
-          - type: not_null
-      - name: is_podium
-        data_type: boolean
-        constraints:
-          - type: not_null
-      - name: is_start
         data_type: boolean
         constraints:
           - type: not_null
@@ -483,7 +451,6 @@ models:
           - type: not_null
       - name: race_id
         data_type: integer
-        description: Race weekend associated with the sprint result row.
         constraints:
           - type: not_null
       - name: race_name
@@ -521,7 +488,6 @@ models:
         data_type: integer
       - name: constructor_id
         data_type: text
-        description: Constructor associated with this qualifying entry.
         constraints:
           - type: not_null
       - name: constructor_name
@@ -534,7 +500,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver associated with this qualifying entry.
         constraints:
           - type: not_null
       - name: driver_name
@@ -568,7 +533,6 @@ models:
           - type: not_null
       - name: race_id
         data_type: integer
-        description: Race weekend associated with the qualifying result row.
         constraints:
           - type: not_null
       - name: race_round
@@ -593,7 +557,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver associated with the fastest lap row.
         constraints:
           - type: not_null
       - name: fastest_lap_order
@@ -608,7 +571,6 @@ models:
         data_type: text
       - name: race_id
         data_type: integer
-        description: Race associated with the fastest lap row.
         constraints:
           - type: not_null
   - name: lap_times
@@ -663,7 +625,6 @@ models:
     columns:
       - name: driver_id
         data_type: text
-        description: Driver associated with the pit stop row.
         constraints:
           - type: not_null
       - name: duration
@@ -674,7 +635,6 @@ models:
           - type: not_null
       - name: race_id
         data_type: integer
-        description: Race associated with the pit stop row.
         constraints:
           - type: not_null
       - name: stop_number
@@ -700,7 +660,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver in the standing snapshot.
         constraints:
           - type: not_null
       - name: driver_name
@@ -741,7 +700,6 @@ models:
     columns:
       - name: constructor_id
         data_type: text
-        description: Constructor in the standing snapshot.
         constraints:
           - type: not_null
       - name: constructor_name
@@ -750,7 +708,6 @@ models:
           - type: not_null
       - name: engine_manufacturer_id
         data_type: text
-        description: Engine manufacturer for this constructor standing row.
         constraints:
           - type: not_null
       - name: engine_manufacturer_name
@@ -799,7 +756,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver summarized for the season.
         constraints:
           - type: not_null
       - name: final_points
@@ -818,7 +774,6 @@ models:
           - type: not_null
       - name: season
         data_type: integer
-        description: Championship year.
         constraints:
           - type: not_null
       - name: win_count
@@ -850,7 +805,6 @@ models:
           - type: not_null
       - name: driver_id
         data_type: text
-        description: Driver summarized for the season.
         constraints:
           - type: not_null
       - name: driver_name
@@ -871,7 +825,6 @@ models:
           - type: not_null
       - name: season
         data_type: integer
-        description: Championship year.
         constraints:
           - type: not_null
       - name: total_points
@@ -898,7 +851,6 @@ models:
           - type: not_null
       - name: constructor_id
         data_type: text
-        description: Constructor summarized for the season.
         constraints:
           - type: not_null
       - name: engine_manufacturer_id
@@ -934,7 +886,6 @@ models:
           - type: not_null
       - name: season
         data_type: integer
-        description: Championship year.
         constraints:
           - type: not_null
       - name: win_count

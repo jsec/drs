@@ -183,6 +183,5 @@ func GetSprint(ctx context.Context, queries database.Querier, driverID string, s
 		IsWin:          sprint.IsWin,
 		IsPole:         sprint.IsGridP1,
 		HasSprint:      true,
-		PitStops:       []pitStop{},
 	}, nil
 }
