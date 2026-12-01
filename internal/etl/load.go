@@ -14,12 +14,6 @@ import (
 	"time"
 )
 
-const (
-	assetName = "f1db-sql-postgresql.zip"
-	fileName  = "f1db-sql-postgresql.sql"
-	f1dbURL   = "https://api.github.com/repos/f1db/f1db/releases/latest"
-)
-
 var httpClient = &http.Client{Timeout: 5 * time.Minute}
 
 func Load(ctx context.Context, logger *slog.Logger, databaseURL, token string) error {

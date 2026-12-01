@@ -1,39 +1,20 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # Dependencies
 node_modules
-.pnp
-.pnp.js
 .pnpm-store
 
 # Local env files
 .env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Testing
-coverage
 
 # Go
 /bin/
 /tmp/
-/api
 
 # Python/dbt
 etl/.venv/
 etl/dbt/.user.yml
-etl/dbt/dbt_packages/
 etl/dbt/logs/
 etl/dbt/target/
-__pycache__
-
-# Build Outputs
-out/
-build
-dist/*
-!web/dist/.gitkeep
 
 # Misc
 .DS_Store

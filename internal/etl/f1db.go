@@ -9,6 +9,12 @@ import (
 	"net/http"
 )
 
+const (
+	f1dbReleaseURL   = "https://api.github.com/repos/f1db/f1db/releases/latest"
+	f1dbAssetName    = "f1db-sql-postgresql.zip"
+	f1dbDumpFileName = "f1db-sql-postgresql.sql"
+)
+
 func loadF1DB(ctx context.Context, logger *slog.Logger, databaseURL, token string) error {
 	if token == "" {
 		return errors.New("GITHUB_TOKEN is required")
@@ -23,7 +29,7 @@ func loadF1DB(ctx context.Context, logger *slog.Logger, databaseURL, token strin
 	logger.Info("found latest f1db release", "version", version)
 
 	logger.Info("downloading dump file")
-	dump, err := openZipEntry(ctx, downloadURL, fileName)
+	dump, err := openZipEntry(ctx, downloadURL, f1dbDumpFileName)
 	if err != nil {
 		return fmt.Errorf("opening f1db dump: %w", err)
 	}
@@ -49,7 +55,7 @@ func loadF1DB(ctx context.Context, logger *slog.Logger, databaseURL, token strin
 }
 
 func getLatestRelease(ctx context.Context, token string) (version, downloadURL string, err error) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, f1dbURL, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, f1dbReleaseURL, nil)
 	if err != nil {
 		return "", "", err
 	}
@@ -79,10 +85,10 @@ func getLatestRelease(ctx context.Context, token string) (version, downloadURL s
 	}
 
 	for _, asset := range r.Assets {
-		if asset.Name == assetName {
+		if asset.Name == f1dbAssetName {
 			return r.TagName, asset.BrowserDownloadURL, nil
 		}
 	}
 
-	return "", "", fmt.Errorf("could not find %s in release assets", assetName)
+	return "", "", fmt.Errorf("could not find %s in release assets", f1dbAssetName)
 }
