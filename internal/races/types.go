@@ -50,7 +50,6 @@ type QualifyingResult struct {
 }
 
 type RaceDetailResponse struct {
-	RaceID     int32              `json:"raceId"`
 	Season     int32              `json:"season"`
 	Round      int32              `json:"round"`
 	Name       string             `json:"name"`

@@ -54,7 +54,7 @@ func GetOverview(ctx context.Context, queries database.Querier, season int32) (S
 	drivers := make([]DriverStanding, 0, len(driverRows))
 	for _, row := range driverRows {
 		var constructor *Constructor
-		if row.ConstructorName.Valid && row.ConstructorColor.Valid {
+		if row.ConstructorName.Valid {
 			constructor = &Constructor{
 				ID: row.ConstructorID, Name: row.ConstructorName.String, Color: row.ConstructorColor.String,
 			}
@@ -97,13 +97,6 @@ func GetOverview(ctx context.Context, queries database.Querier, season int32) (S
 		Drivers:              drivers,
 		Constructors:         constructors,
 		MaxConstructorPoints: maxConstructorPoints,
-		Progression: Progression{
-			Data:   []ProgressionDataRow{},
-			Series: []ProgressionSeries{},
-		},
-	}
-	if len(drivers) == 0 {
-		return overview, nil
 	}
 
 	selectedDrivers := drivers[:min(len(drivers), 6)]

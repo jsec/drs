@@ -68,7 +68,6 @@ func GetRaceDetail(ctx context.Context, queries database.Querier, season, round 
 	}
 
 	resp := RaceDetailResponse{
-		RaceID:  race.RaceID,
 		Season:  race.Season,
 		Round:   race.RaceRound,
 		Name:    race.RaceName,
@@ -134,18 +133,13 @@ func GetRaceLaps(ctx context.Context, queries database.Querier, season, round in
 	drivers := make([]DriverLaps, 0, len(results))
 
 	for _, result := range results {
-		laps := lapsByDriver[result.DriverID]
-		if laps == nil {
-			laps = []Lap{}
-		}
-
 		drivers = append(drivers, DriverLaps{
 			Driver: DriverRef{
 				ID:   result.DriverID,
 				Code: result.Code,
 			},
 			Color: result.ConstructorColor.String,
-			Laps:  laps,
+			Laps:  lapsByDriver[result.DriverID],
 		})
 	}
 

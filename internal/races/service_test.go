@@ -154,7 +154,6 @@ func TestService_GetRaceDetail(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Equal(t, races.RaceDetailResponse{
-		RaceID:  1163,
 		Season:  2026,
 		Round:   14,
 		Name:    "Spain",
@@ -310,7 +309,7 @@ func TestService_GetRaceLaps(t *testing.T) {
 			{
 				Driver: races.DriverRef{ID: "lewis-hamilton", Code: "HAM"},
 				Color:  "#ED1131",
-				Laps:   []races.Lap{},
+				Laps:   nil,
 			},
 		},
 	}, got)
