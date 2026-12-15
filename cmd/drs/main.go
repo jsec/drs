@@ -11,7 +11,7 @@ import (
 	"strings"
 	"syscall"
 
-	charmlog "github.com/charmbracelet/log"
+	charmlog "charm.land/log/v2"
 
 	"github.com/jsec/drs/internal/etl"
 )
