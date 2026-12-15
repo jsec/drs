@@ -42,8 +42,18 @@ tasks:
       - pnpm install
 
   dev:
+    deps:
+      - dev:api
+      - dev:web
+
+  dev:api:
     cmds:
       - air
+
+  dev:web:
+    dir: web
+    cmds:
+      - pnpm dev
 
   etl:build:
     cmds:
