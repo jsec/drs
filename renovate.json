@@ -53,6 +53,19 @@
             "rangeStrategy": "pin"
         },
         {
+            "description": "Disable updates to the Node version range in engines.",
+            "matchManagers": [
+                "npm"
+            ],
+            "matchFileNames": [
+                "web/package.json"
+            ],
+            "matchDepTypes": [
+                "engines"
+            ],
+            "enabled": false
+        },
+        {
             "description": "Keep etl pyproject ranges intact; update uv.lock within the declared caps.",
             "matchManagers": [
                 "pep621"
