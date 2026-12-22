@@ -22,4 +22,4 @@ FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c
 
 COPY --from=api /drs /drs
 EXPOSE 3000
-ENTRYPOINT ["/drs", "serve"]
+ENTRYPOINT ["/drs"]

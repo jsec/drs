@@ -49,6 +49,8 @@ jobs:
             etl:
               - *shared
               - 'etl/**'
+              - 'cmd/etl/**'
+              - 'internal/etl/**'
 
   go:
     needs: changes

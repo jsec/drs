@@ -57,7 +57,7 @@ tasks:
 
   etl:build:
     cmds:
-      - go run {{.APP_PKG}} etl build
+      - go run ./cmd/etl build
 
   etl:dbt-debug:
     dir: etl
@@ -86,11 +86,11 @@ tasks:
 
   etl:load:
     cmds:
-      - go run {{.APP_PKG}} etl load
+      - go run ./cmd/etl load
 
   etl:refresh:
     cmds:
-      - go run {{.APP_PKG}} etl refresh
+      - go run ./cmd/etl refresh
 
   gen:
     cmds:
@@ -116,7 +116,7 @@ tasks:
 
   run:
     cmds:
-      - go run {{.APP_PKG}} serve
+      - go run {{.APP_PKG}}
 
   test:
     cmds:
