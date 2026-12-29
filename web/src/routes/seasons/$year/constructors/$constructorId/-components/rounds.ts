@@ -12,10 +12,22 @@ type Round = {
 export function groupRounds(results: ConstructorSeasonResult[]): Round[] {
     const resultsByRound = groupBy(results, result => result.round);
 
-    return Object.values(resultsByRound).map(roundResults => ({
-        points: sumBy(roundResults, result => result.points + (result.sprint?.points ?? 0)),
-        raceName: roundResults[0].raceName,
-        results: roundResults,
-        round: roundResults[0].round,
-    }));
+    const rounds: Round[] = [];
+
+    for (const roundResults of Object.values(resultsByRound)) {
+        const [first] = roundResults;
+
+        if (!first) {
+            continue;
+        }
+
+        rounds.push({
+            points: sumBy(roundResults, result => result.points + (result.sprint?.points ?? 0)),
+            raceName: first.raceName,
+            results: roundResults,
+            round: first.round,
+        });
+    }
+
+    return rounds;
 }

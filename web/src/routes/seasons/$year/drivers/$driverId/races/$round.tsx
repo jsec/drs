@@ -33,11 +33,13 @@ const SearchSchema = z.object({
 });
 
 function dashRival(series: LineChartSeries[], isDashed: boolean): LineChartSeries[] {
-    if (!isDashed || series.length < 2) {
+    const [driver, rival] = series;
+
+    if (!isDashed || !driver || !rival) {
         return series;
     }
 
-    return [series[0], { ...series[1], strokeDasharray: RIVAL_DASH }];
+    return [driver, { ...rival, strokeDasharray: RIVAL_DASH }];
 }
 
 function deltaColor(ms: number): string {
