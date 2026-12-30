@@ -17,7 +17,11 @@ const byTitles: SortFn<Features, DriverShortSummary> = (a, b) =>
 const byWins: SortFn<Features, DriverShortSummary> = (a, b) =>
     a.original.wins - b.original.wins || a.original.podiums - b.original.podiums;
 
-export const matchesSearch: FilterFn<Features, DriverShortSummary> = (row, _columnId, value: string) =>
+export const matchesSearch: FilterFn<Features, DriverShortSummary> = (
+    row,
+    _columnId,
+    value: string,
+) =>
     `${row.original.name} ${row.original.code}`.toLowerCase().includes(value.toLowerCase());
 
 export const columns = [

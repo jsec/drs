@@ -156,7 +156,9 @@ export const Route = createFileRoute('/seasons/$year/constructors/$constructorId
     component: ConstructorSeason,
     loader: async ({ context, params }) => {
         const { year } = params;
-        const team = await context.queryClient.ensureQueryData(constructorSeasonQuery(year, params.constructorId));
+        const team = await context.queryClient.ensureQueryData(
+            constructorSeasonQuery(year, params.constructorId),
+        );
 
         return {
             crumbs: [

@@ -16,7 +16,9 @@ export function parseRound(raw: string): number {
 
 export function parseYear(raw: string): number {
     const year = Number(raw);
-    const isKnownSeason = Number.isSafeInteger(year) && year >= FIRST_SEASON && year <= CURRENT_YEAR;
+    const isKnownSeason = Number.isSafeInteger(year)
+        && year >= FIRST_SEASON
+        && year <= CURRENT_YEAR;
 
     if (!isKnownSeason) {
         throw notFound();

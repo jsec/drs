@@ -94,7 +94,9 @@ const DriverCareer = () => {
 export const Route = createFileRoute('/drivers/$driverId')({
     component: DriverCareer,
     loader: async ({ context, params }) => {
-        const summary = await context.queryClient.ensureQueryData(driverCareerQuery(params.driverId));
+        const summary = await context.queryClient.ensureQueryData(
+            driverCareerQuery(params.driverId),
+        );
 
         return {
             crumbs: [{ label: 'Drivers', to: '/drivers' }, { label: summary.name }],

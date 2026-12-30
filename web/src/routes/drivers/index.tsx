@@ -69,7 +69,12 @@ const DriversIndex = () => {
 
                 <SegmentedControl
                     data={CATEGORIES}
-                    onChange={value => void navigate({ search: previous => ({ ...previous, category: value }) })}
+                    onChange={value => void navigate({
+                        search: previous => ({
+                            ...previous,
+                            category: value,
+                        }),
+                    })}
                     value={category}
                 />
             </div>
@@ -86,7 +91,7 @@ export const Route = createFileRoute('/drivers/')({
     validateSearch: SortSearchSchema.extend({
         category: CategorySchema.optional().catch(undefined),
     }),
-    // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (validateSearch before loader)
+    // eslint-disable-next-line perfectionist/sort-objects -- TanStack Router requires this order.
     loader: async ({ context }) => {
         await context.queryClient.ensureQueryData(listDriversQuery);
 

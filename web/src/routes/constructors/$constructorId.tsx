@@ -69,7 +69,10 @@ const ConstructorCareer = () => {
                         columns={SEASON_COLUMNS}
                         isChampion={seasonResult.isChampion}
                         key={`${seasonResult.season}-${seasonResult.engine}`}
-                        params={{ constructorId: team.id, year: Math.min(seasonResult.season, CURRENT_YEAR) }}
+                        params={{
+                            constructorId: team.id,
+                            year: Math.min(seasonResult.season, CURRENT_YEAR),
+                        }}
                         season={seasonResult.season}
                         to="/seasons/$year/constructors/$constructorId"
                     >
@@ -81,14 +84,27 @@ const ConstructorCareer = () => {
                         </Group>
                         <Text c="dimmed" fw={600} fz={12} inherit span>{seasonResult.engine}</Text>
                         <Text fz={12.5} inherit lineClamp={1} span>
-                            {seasonResult.drivers.slice(0, MAX_LISTED_DRIVERS).map((driver, index) => (
-                                <span key={driver.id}>
-                                    {index > 0 && ', '}
-                                    <Anchor c="inherit" inherit renderRoot={props => <Link params={{ driverId: driver.id }} to="/drivers/$driverId" {...props} />} underline="always">
-                                        {driver.name}
-                                    </Anchor>
-                                </span>
-                            ))}
+                            {seasonResult.drivers
+                                .slice(0, MAX_LISTED_DRIVERS)
+                                .map((driver, index) => (
+                                    <span key={driver.id}>
+                                        {index > 0 && ', '}
+                                        <Anchor
+                                            c="inherit"
+                                            inherit
+                                            renderRoot={props => (
+                                                <Link
+                                                    params={{ driverId: driver.id }}
+                                                    to="/drivers/$driverId"
+                                                    {...props}
+                                                />
+                                            )}
+                                            underline="always"
+                                        >
+                                            {driver.name}
+                                        </Anchor>
+                                    </span>
+                                ))}
                             {seasonResult.drivers.length > MAX_LISTED_DRIVERS ? <Text c="dimmed" inherit span>{` +${seasonResult.drivers.length - MAX_LISTED_DRIVERS}`}</Text> : null}
                         </Text>
                         <Text className="f1-num f1-display" fw={700} inherit span ta="center">{seasonResult.wins}</Text>
@@ -105,7 +121,9 @@ const ConstructorCareer = () => {
 export const Route = createFileRoute('/constructors/$constructorId')({
     component: ConstructorCareer,
     loader: async ({ context, params }) => {
-        const summary = await context.queryClient.ensureQueryData(constructorCareerQuery(params.constructorId));
+        const summary = await context.queryClient.ensureQueryData(
+            constructorCareerQuery(params.constructorId),
+        );
 
         return {
             crumbs: [{ label: 'Constructors', to: '/constructors' }, { label: summary.name }],

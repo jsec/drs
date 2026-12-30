@@ -195,7 +195,13 @@ const StandingsCard = ({ maxPoints, rows, subtitle, title }: StandingsCardProps)
                     {row.positionLabel}
                 </Text>
                 <TeamBar color={row.color} size="sm" />
-                <CountryFlag aria-hidden code={row.countryCode} height={16} style={{ borderRadius: 2 }} width={24} />
+                <CountryFlag
+                    aria-hidden
+                    code={row.countryCode}
+                    height={16}
+                    style={{ borderRadius: 2 }}
+                    width={24}
+                />
                 <Group align="baseline" gap={8} miw={0} pr={11} wrap="nowrap">
                     <Text fw={600} fz={13.5} span truncate>{row.name}</Text>
                     {row.code && <Text c="dimmed" ff="monospace" fz={10.5} span>{row.code}</Text>}

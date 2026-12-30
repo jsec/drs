@@ -52,7 +52,8 @@ export const paceChart = (drivers: DriverLaps[]) => {
         }
     }
 
-    const lapSeconds = drivers.flatMap(driver => driver.laps.map(lap => lap.timeMs / MS_PER_SECOND));
+    const lapSeconds = drivers.flatMap(driver =>
+        driver.laps.map(lap => lap.timeMs / MS_PER_SECOND));
     const medianLapSeconds = median(lapSeconds);
 
     return {

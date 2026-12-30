@@ -48,7 +48,7 @@ const Constructors = () => {
 export const Route = createFileRoute('/constructors/')({
     component: Constructors,
     validateSearch: SortSearchSchema,
-    // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (validateSearch before loader)
+    // eslint-disable-next-line perfectionist/sort-objects -- TanStack Router requires this order.
     loader: async ({ context }) => {
         await context.queryClient.ensureQueryData(constructorsQuery);
 

@@ -2,13 +2,13 @@ import { Anchor, Breadcrumbs as MantineBreadcrumbs } from '@mantine/core';
 import { CaretRightIcon } from '@phosphor-icons/react';
 import { Link, useMatches } from '@tanstack/react-router';
 
-type Crumb = {
-    label: string;
-    params?: Record<string, string | undefined>;
-    to?: string;
-};
-
 export const Breadcrumbs = () => {
+    type Crumb = {
+        label: string;
+        params?: Record<string, string | undefined>;
+        to?: string;
+    };
+
     const matches = useMatches();
 
     const crumbs: Crumb[] = matches.findLast(match => match.loaderData && 'crumbs' in match.loaderData)?.loaderData?.crumbs ?? [];
@@ -29,7 +29,13 @@ export const Breadcrumbs = () => {
                             fw={600}
                             inherit
                             key={crumb.to}
-                            renderRoot={props => <Link params={crumb.params} to={crumb.to} {...props} />}
+                            renderRoot={props => (
+                                <Link
+                                    params={crumb.params}
+                                    to={crumb.to}
+                                    {...props}
+                                />
+                            )}
                             underline="never"
                         >
                             {crumb.label}

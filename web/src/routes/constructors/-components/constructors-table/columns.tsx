@@ -30,9 +30,13 @@ export function makeConstructorColumns(maxWins: number) {
             cell: (info) => {
                 const team = info.row.original;
                 const years = formatCareerYears({
-                    firstYear: team.firstRaceDate ? Temporal.PlainDate.from(team.firstRaceDate).year : null,
+                    firstYear: team.firstRaceDate
+                        ? Temporal.PlainDate.from(team.firstRaceDate).year
+                        : null,
                     isActive: false,
-                    lastYear: team.lastRaceDate ? Temporal.PlainDate.from(team.lastRaceDate).year : null,
+                    lastYear: team.lastRaceDate
+                        ? Temporal.PlainDate.from(team.lastRaceDate).year
+                        : null,
                 });
 
                 return <span className="f1-num table-cell-num table-cell-sm">{years}</span>;
@@ -63,7 +67,13 @@ export function makeConstructorColumns(maxWins: number) {
                         <span className="f1-num f1-display table-cell-num table-cell-num-display" style={{ width: 34 }}>
                             {team.wins}
                         </span>
-                        <Progress color={team.color} flex={1} maw={150} size={6} value={(team.wins / maxWins) * 100} />
+                        <Progress
+                            color={team.color}
+                            flex={1}
+                            maw={150}
+                            size={6}
+                            value={(team.wins / maxWins) * 100}
+                        />
                     </div>
                 );
             },

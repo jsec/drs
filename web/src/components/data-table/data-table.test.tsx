@@ -54,7 +54,9 @@ const customColumns = [
     columnBuilder.numeric('wins', { header: 'WINS', sort: byNote }),
 ];
 
-const Harness = ({ columns = defaultColumns }: { columns?: ColumnDef<Features, Row, unknown>[] }) => {
+const Harness = ({ columns = defaultColumns }: {
+    columns?: ColumnDef<Features, Row, unknown>[];
+}) => {
     const { table } = useDataTable({ columns, data: DATA });
 
     return <DataTable table={table} />;

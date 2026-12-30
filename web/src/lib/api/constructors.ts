@@ -41,7 +41,10 @@ const ConstructorSeasonSchema = z.object({
     wins: z.number(),
 });
 
-export const ConstructorSummarySchema = ConstructorSchema.omit({ firstRaceDate: true, lastRaceDate: true }).extend({
+export const ConstructorSummarySchema = ConstructorSchema.omit({
+    firstRaceDate: true,
+    lastRaceDate: true,
+}).extend({
     country: z.string(),
     countryCode: z.string(),
     firstYear: z.number().nullable(),

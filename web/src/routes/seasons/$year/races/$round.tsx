@@ -36,7 +36,14 @@ const getDeltaColor = (delta: number): string => {
 
 const resultGap = (result: RaceResult) => result.gap ?? result.time ?? result.positionLabel;
 
-const ResultRows = ({ results, round, session, year }: { results: RaceResult[]; round: number; session?: Session; year: number }) => (
+type ResultRowsProps = {
+    results: RaceResult[];
+    round: number;
+    session?: Session;
+    year: number;
+};
+
+const ResultRows = ({ results, round, session, year }: ResultRowsProps) => (
     <>
         {results.map(result => (
             <Link
@@ -107,7 +114,10 @@ const RaceCharts = ({ round, year }: { round: number; year: number }) => {
 
     const topDrivers = laps.drivers.slice(0, CHART_DRIVER_COUNT);
     const position = positionChart(topDrivers, POSITION_LAP_STEP);
-    const driversWithoutPitLaps = topDrivers.map(driver => ({ ...driver, laps: driver.laps.filter(lap => !lap.isPitLap) }));
+    const driversWithoutPitLaps = topDrivers.map(driver => ({
+        ...driver,
+        laps: driver.laps.filter(lap => !lap.isPitLap),
+    }));
     const pace = paceChart(driversWithoutPitLaps);
 
     return (
@@ -152,7 +162,11 @@ const RaceDetail = () => {
     const hasSessions = race.qualifying.some(entry => entry.q1 !== null);
     const qualifyingColumns = hasSessions ? QUALIFYING_SESSION_COLUMNS : QUALIFYING_TIME_COLUMNS;
 
-    const headStats: { driver: DriverRef | null | undefined; label: string; session?: Session }[] = [
+    const headStats: {
+        driver: DriverRef | null | undefined;
+        label: string;
+        session?: Session;
+    }[] = [
         { driver: race.pole, label: 'POLE' },
         { driver: race.fastestLap?.driver, label: 'FASTEST LAP' },
     ];
@@ -206,7 +220,9 @@ const RaceDetail = () => {
                                                 search={{ session: stat.session }}
                                                 to="/seasons/$year/drivers/$driverId/races/$round"
                                             >
-                                                {race.results.find(result => result.driver.id === stat.driver?.id)?.driver.shortName ?? stat.driver.code}
+                                                {race.results.find(
+                                                    result => result.driver.id === stat.driver?.id,
+                                                )?.driver.shortName ?? stat.driver.code}
                                             </Link>
                                         )
                                     : '—'}
@@ -271,12 +287,15 @@ const RaceDetail = () => {
                 <SectionCard subtitle="Positions gained or lost on Sunday" title="Qualifying vs Race">
                     {race.results.slice(0, DELTA_DRIVER_COUNT).map((result) => {
                         const delta = (result.grid ?? race.results.length) - result.position;
-                        const magnitude = (Math.min(Math.abs(delta), MAX_CHARTED_DELTA) / MAX_CHARTED_DELTA) * MAX_DELTA_BAR_WIDTH;
+                        const magnitude = (Math.min(Math.abs(delta), MAX_CHARTED_DELTA)
+                            / MAX_CHARTED_DELTA) * MAX_DELTA_BAR_WIDTH;
                         const color = getDeltaColor(delta);
 
                         return (
                             <Group gap={10} key={result.driver.id} mb={11} wrap="nowrap">
-                                <Text fw={700} fz={12} inherit span w={40}>{result.driver.code}</Text>
+                                <Text fw={700} fz={12} inherit span w={40}>
+                                    {result.driver.code}
+                                </Text>
                                 <Text c="dimmed" className="f1-num" fz={11} inherit span w={62}>
                                     {formatGrid(result.grid)}
                                     →P
@@ -374,7 +393,7 @@ export const Route = createFileRoute('/seasons/$year/races/$round')({
         parse: ({ round }) => ({ round: parseRound(round) }),
         stringify: ({ round }) => ({ round: String(round) }),
     },
-    // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (params before loader)
+    // eslint-disable-next-line perfectionist/sort-objects -- TanStack Router requires this order.
     loader: async ({ context, params }) => {
         const { round, year } = params;
 

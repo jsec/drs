@@ -42,7 +42,12 @@ describe('groupRounds', () => {
             }),
         ]);
 
-        expect(rounds.map(round => [round.round, round.raceName, round.points, round.results.length])).toEqual([
+        expect(rounds.map(round => [
+            round.round,
+            round.raceName,
+            round.points,
+            round.results.length,
+        ])).toEqual([
             [1, 'Bahrain Grand Prix', 25, 2],
             [2, 'Chinese Grand Prix', 33, 2],
         ]);

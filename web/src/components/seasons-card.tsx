@@ -36,7 +36,13 @@ type SeasonRowAnchorProps = ComponentPropsWithRef<'a'> & {
     season: number;
 };
 
-const SeasonRowAnchor = ({ children, columns, isChampion, season, ...props }: SeasonRowAnchorProps) => {
+const SeasonRowAnchor = ({
+    children,
+    columns,
+    isChampion,
+    season,
+    ...props
+}: SeasonRowAnchorProps) => {
     return (
         <div
             className="f1-row f1-grid-row f1-stretched-row"

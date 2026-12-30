@@ -18,8 +18,14 @@ export { useDataTable } from './use-data-table';
 export { SortSearchSchema, useUrlSorting } from './use-url-sorting';
 
 declare module '@tanstack/react-table' {
-    // eslint-disable-next-line @typescript-eslint/consistent-type-definitions, @typescript-eslint/no-unused-vars
-    interface ColumnMeta<in out TFeatures extends TableFeatures, in out TData extends RowData, TValue extends CellData = CellData> {
+    // eslint-disable-next-line @typescript-eslint/consistent-type-definitions
+    interface ColumnMeta<
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        in out TFeatures extends TableFeatures,
+        in out TData extends RowData,
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        TValue extends CellData = CellData,
+    > {
         align?: 'center' | 'right';
         isOrdinal?: boolean;
         link?: (row: TData) => LinkProps | undefined;
@@ -81,10 +87,11 @@ export function DataTable<T extends RowData>({ px = 18, table }: DataTableProps<
                                 ? null
                                 : flexRender(header.column.columnDef.header, header.getContext());
                             const sorted = header.column.getIsSorted();
+                            const canSort = header.column.getCanSort();
 
                             return (
                                 <TablePrimitive.Th
-                                    aria-sort={header.column.getCanSort() ? ARIA_SORT[String(sorted)] : undefined}
+                                    aria-sort={canSort ? ARIA_SORT[String(sorted)] : undefined}
                                     className="f1-column-header"
                                     key={header.id}
                                     scope="col"
@@ -94,11 +101,13 @@ export function DataTable<T extends RowData>({ px = 18, table }: DataTableProps<
                                         textAlign: header.column.columnDef.meta?.align ?? 'left',
                                     }}
                                 >
-                                    {header.column.getCanSort()
+                                    {canSort
                                         ? (
                                                 <button
                                                     className="table-head-sort"
-                                                    onClick={header.column.getToggleSortingHandler()}
+                                                    onClick={
+                                                        header.column.getToggleSortingHandler()
+                                                    }
                                                     type="button"
                                                 >
                                                     {label}
@@ -124,9 +133,16 @@ export function DataTable<T extends RowData>({ px = 18, table }: DataTableProps<
                                 {row.getAllCells().map((cell) => {
                                     const meta = cell.column.columnDef.meta;
                                     const align = meta?.align ?? 'left';
-                                    const isLinkCell = link != null && cell.column.id === linkColumn?.id;
+                                    const isLinkCell = link != null
+                                        && cell.column.id === linkColumn?.id;
 
-                                    const body = <CellBody align={align} cell={cell} rank={rowIndex + 1} />;
+                                    const body = (
+                                        <CellBody
+                                            align={align}
+                                            cell={cell}
+                                            rank={rowIndex + 1}
+                                        />
+                                    );
                                     const content = isLinkCell && hasCaret
                                         ? (
                                                 <span className="table-cell-linkrow">
@@ -151,7 +167,9 @@ export function DataTable<T extends RowData>({ px = 18, table }: DataTableProps<
                                                             {...link}
                                                             aria-label="Open details"
                                                             className="f1-plain-link"
-                                                            onClick={event => event.stopPropagation()}
+                                                            onClick={(event) => {
+                                                                event.stopPropagation();
+                                                            }}
                                                             style={{ display: 'block' }}
                                                         >
                                                             {content}

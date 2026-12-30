@@ -64,7 +64,11 @@ function formatDelta(ms: number): string {
     return seconds;
 }
 
-function lapTimeColor(timeMs: number, personalBestMs: number | undefined, raceFastestMs: number | undefined): string | undefined {
+function lapTimeColor(
+    timeMs: number,
+    personalBestMs: number | undefined,
+    raceFastestMs: number | undefined,
+): string | undefined {
     if (timeMs !== personalBestMs) {
         return undefined;
     }
@@ -297,7 +301,10 @@ const DriverRacePage = () => {
 
     const position = positionChart(chartDrivers, POSITION_LAP_STEP);
     const pace = paceChart(chartDrivers);
-    const raceFastestMs = minBy(raceLaps.drivers.flatMap(driver => driver.laps), lap => lap.timeMs)?.timeMs;
+    const raceFastestMs = minBy(
+        raceLaps.drivers.flatMap(driver => driver.laps),
+        lap => lap.timeMs,
+    )?.timeMs;
     const stopLaps = new Set(race.pitStops.map(stop => stop.lap));
 
     return (
@@ -328,7 +335,12 @@ const DriverRacePage = () => {
                             <Select
                                 clearable
                                 data={rivalOptions}
-                                onChange={value => void navigate({ search: previous => ({ ...previous, vs: value ?? undefined }) })}
+                                onChange={value => void navigate({
+                                    search: previous => ({
+                                        ...previous,
+                                        vs: value ?? undefined,
+                                    }),
+                                })}
                                 placeholder="Compare with…"
                                 searchable
                                 value={vs ?? null}
@@ -375,7 +387,12 @@ const DriverRacePage = () => {
                                 gridTemplateColumns: isSprint ? '1fr' : '7fr 5fr',
                             }}
                             >
-                                <LapTable driver={driverLaps} raceFastestMs={raceFastestMs} rival={rivalLaps} stopLaps={stopLaps} />
+                                <LapTable
+                                    driver={driverLaps}
+                                    raceFastestMs={raceFastestMs}
+                                    rival={rivalLaps}
+                                    stopLaps={stopLaps}
+                                />
                                 {!isSprint && <PitStops race={race} />}
                             </div>
                         </>
@@ -399,9 +416,9 @@ export const Route = createFileRoute('/seasons/$year/drivers/$driverId/races/$ro
         stringify: ({ driverId, round }) => ({ driverId, round: String(round) }),
     },
     validateSearch: SearchSchema,
-    // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (validateSearch, loaderDeps, loader)
+    // eslint-disable-next-line perfectionist/sort-objects -- TanStack Router requires this order.
     loaderDeps: ({ search }): { session: Session } => ({ session: search.session ?? 'race' }),
-    // eslint-disable-next-line perfectionist/sort-objects -- keep TanStack Router's dependency order (validateSearch, loaderDeps, loader)
+    // eslint-disable-next-line perfectionist/sort-objects -- TanStack Router requires this order.
     loader: async ({ context, deps, params }) => {
         const { round, year } = params;
 

@@ -254,7 +254,12 @@ const SeasonOverview = () => {
                                 </Group>
                                 <Text className="f1-num f1-display" fw={700} fz={13} inherit span>{standing.points}</Text>
                             </Group>
-                            <Progress color={standing.color} ml={27} size={5} value={(standing.points / overview.maxConstructorPoints) * 100} />
+                            <Progress
+                                color={standing.color}
+                                ml={27}
+                                size={5}
+                                value={(standing.points / overview.maxConstructorPoints) * 100}
+                            />
                         </Box>
                     ))}
                 </SectionCard>

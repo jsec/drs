@@ -9,10 +9,6 @@ import type { Features } from './use-data-table';
 
 type Alignment = 'center' | 'right';
 
-type KeysMatching<T, V> = string & {
-    [K in keyof T]-?: T[K] extends V ? K : never;
-}[keyof T];
-
 type Shared<T extends RowData> = {
     align?: Alignment;
     header?: string;
@@ -23,13 +19,15 @@ type Shared<T extends RowData> = {
     width?: string;
 };
 
-type Size = 'lg' | 'sm';
-
-type SortValue = null | number | string;
-
 const SIZE_CLASS = { lg: 'table-cell-lg', sm: 'table-cell-sm' } as const;
 
 export function makeColumns<T extends RowData>() {
+    type SortValue = null | number | string;
+    type Size = 'lg' | 'sm';
+    type KeysMatching<T, V> = string & {
+        [K in keyof T]-?: T[K] extends V ? K : never;
+    }[keyof T];
+
     const competitor = (
         key: keyof T & string,
         options: Shared<T> & {
@@ -76,7 +74,7 @@ export function makeColumns<T extends RowData>() {
     ): ColumnDef<Features, T, unknown> => ({
         accessorKey: key,
         cell: (info) => {
-            // SAFETY: K extends KeysMatching<T, ReactNode>, so T[K] is ReactNode; TS can't resolve that for a generic T.
+            // KeysMatching limits key to fields with ReactNode values.
             const value = info.row.original[key] as ReactNode;
 
             return (
@@ -113,7 +111,7 @@ export function makeColumns<T extends RowData>() {
     ): ColumnDef<Features, T, unknown> => ({
         accessorKey: key,
         cell: (info) => {
-            // SAFETY: K extends KeysMatching<T, ReactNode>, so T[K] is ReactNode; TS can't resolve that for a generic T.
+            // KeysMatching limits key to fields with ReactNode values.
             const value = info.row.original[key] as ReactNode;
 
             return (
@@ -141,7 +139,7 @@ export function makeColumns<T extends RowData>() {
     ): ColumnDef<Features, T, unknown> => ({
         accessorKey: key,
         cell: (info) => {
-            // SAFETY: K extends KeysMatching<T, number>, so T[K] is number; TS can't resolve that for a generic T.
+            // KeysMatching limits key to fields with numeric values.
             const count = info.row.original[key] as number;
 
             return (

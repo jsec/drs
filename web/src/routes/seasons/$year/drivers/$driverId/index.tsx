@@ -42,7 +42,9 @@ const DriverSeason = () => {
     const hasSprints = driver.races.some(race => race.sprint !== null);
     const columns = hasSprints ? SPRINT_COLUMNS : COLUMNS;
     const carNumber = driver.carNumber === null ? '–' : `#${driver.carNumber}`;
-    const lowestPosition = Math.max(...driver.races.flatMap(race => [race.position ?? 1, race.grid ?? 1]));
+    const lowestPosition = Math.max(
+        ...driver.races.flatMap(race => [race.position ?? 1, race.grid ?? 1]),
+    );
     const positionTicks = [1];
 
     for (let tick = 5; tick <= lowestPosition; tick += 5) {
@@ -141,7 +143,9 @@ export const Route = createFileRoute('/seasons/$year/drivers/$driverId/')({
     component: DriverSeason,
     loader: async ({ context, params }) => {
         const { year } = params;
-        const driver = await context.queryClient.ensureQueryData(driverSeasonQuery(year, params.driverId));
+        const driver = await context.queryClient.ensureQueryData(
+            driverSeasonQuery(year, params.driverId),
+        );
 
         return {
             crumbs: [

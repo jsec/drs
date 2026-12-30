@@ -25,7 +25,10 @@ const Standings = () => {
     const constructorColumns = makeConstructorColumns(year, overview.maxConstructorPoints);
 
     const driverTable = useDataTable({ columns: driverColumns, data: overview.drivers });
-    const constructorTable = useDataTable({ columns: constructorColumns, data: overview.constructors });
+    const constructorTable = useDataTable({
+        columns: constructorColumns,
+        data: overview.constructors,
+    });
 
     return (
         <Stack gap={16}>

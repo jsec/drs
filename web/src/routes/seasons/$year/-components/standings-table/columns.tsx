@@ -27,7 +27,11 @@ export function makeConstructorColumns(year: number, maxConstructorPoints: numbe
         }),
         columnBuilder.custom({
             cell: info => (
-                <Progress color={info.row.original.color} size={9} value={(info.row.original.points / maxConstructorPoints) * 100} />
+                <Progress
+                    color={info.row.original.color}
+                    size={9}
+                    value={(info.row.original.points / maxConstructorPoints) * 100}
+                />
             ),
             header: '',
             id: 'bar',
